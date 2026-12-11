@@ -18,30 +18,10 @@ export default function Industries() {
         <SectionHead heading={copy.industries.heading} body={copy.industries.body} />
 
         <div className="mt-12 grid gap-3 md:mt-16 md:grid-cols-2 md:gap-4 lg:grid-cols-12">
-          <Tile className="flex flex-col md:col-span-2 lg:col-span-7 lg:row-span-2">
-            {(inView) => (
-              <>
-                <Text item={restaurant} large />
-                <div className="mock-lift relative -mb-12 -mr-16 mt-10 flex-1 pl-7 sm:-mr-24 sm:pl-9 lg:mt-12">
-                  <Frame item={restaurant} active={inView} aspect="aspect-[16/10.5]" />
-                </div>
-              </>
-            )}
-          </Tile>
-
-          <SmallTile item={business} />
-          <SmallTile item={clinic} />
-
-          <Tile className="md:col-span-2 lg:col-span-12">
-            {(inView) => (
-              <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                <Text item={store} />
-                <div className="mock-lift relative -mb-12 -mr-16 mt-2 pl-7 sm:-mr-24 sm:pl-9 lg:mt-9 lg:pl-0">
-                  <Frame item={store} active={inView} aspect="aspect-[16/9]" />
-                </div>
-              </div>
-            )}
-          </Tile>
+          <ExampleTile item={restaurant} className="lg:col-span-7" large />
+          <ExampleTile item={business} className="lg:col-span-5" />
+          <ExampleTile item={clinic} className="lg:col-span-5" />
+          <ExampleTile item={store} className="lg:col-span-7" large />
         </div>
 
         <p className="mt-5 text-[0.85rem] text-white/40">{copy.industries.note}</p>
@@ -50,15 +30,19 @@ export default function Industries() {
   )
 }
 
-function SmallTile({ item }: { item: Industry }) {
+/**
+ * Text on top, and the sample below it running off the bottom edge of the
+ * tile, so tiles of any height end on the illustration and never on a gap.
+ */
+function ExampleTile({ item, className, large = false }: { item: Industry; className: string; large?: boolean }) {
   return (
-    <Tile className="flex flex-col lg:col-span-5">
+    <Tile className={`flex flex-col ${className}`}>
       {(inView) => (
         <>
-          <Text item={item} />
-          <div className="mock-lift relative -mr-24 mt-auto h-56 pl-7 pt-2 sm:h-64 sm:pl-9">
-            <div className="absolute left-7 top-2 w-[34rem] sm:left-9">
-              <Frame item={item} active={inView} aspect="aspect-[16/10.5]" />
+          <Text item={item} large={large} />
+          <div className={`mock-lift relative mt-8 flex-1 aspect-[16/8.5]`}>
+            <div className="absolute inset-x-5 top-0 sm:inset-x-9">
+              <Frame item={item} active={inView} aspect={large ? 'aspect-[16/10.5]' : 'aspect-[16/11.5]'} />
             </div>
           </div>
         </>
