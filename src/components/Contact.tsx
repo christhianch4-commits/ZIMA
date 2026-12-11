@@ -130,7 +130,7 @@ export default function Contact() {
                 style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300CED1' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}
               >
                 <option value="" disabled>
-                  —
+                  {c.businessPlaceholder}
                 </option>
                 {c.businessOptions.map((option) => (
                   <option key={option} value={option}>

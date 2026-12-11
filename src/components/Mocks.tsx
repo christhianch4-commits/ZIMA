@@ -16,11 +16,11 @@ function useVariants() {
   const reduced = useReducedMotion()
   const group: Variants = {
     hide: {},
-    show: { transition: { staggerChildren: reduced ? 0 : 0.045, delayChildren: 0.08 } },
+    show: { transition: { staggerChildren: reduced ? 0 : 0.03, delayChildren: 0.04 } },
   }
   const item: Variants = {
     hide: { opacity: 0, y: reduced ? 0 : 10 },
-    show: { opacity: 1, y: 0, transition: { duration: reduced ? 0.2 : 0.45, ease: EASE } },
+    show: { opacity: 1, y: 0, transition: { duration: reduced ? 0.2 : 0.38, ease: EASE } },
   }
   return { group, item }
 }

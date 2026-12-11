@@ -53,7 +53,7 @@ export default function Industries() {
                 ref={(el) => {
                   refs.current[i] = el
                 }}
-                className="py-10 first:pt-0 lg:flex lg:min-h-[76vh] lg:flex-col lg:justify-center lg:py-0"
+                className="py-10 first:pt-0 lg:flex lg:min-h-[64vh] lg:flex-col lg:justify-center lg:py-0"
               >
                 <IndustryText item={item} dim={i !== active} />
                 <InlineMock item={item} />
@@ -107,7 +107,7 @@ function IndustryText({ item, dim }: { item: Industry; dim: boolean }) {
       <ul className="mt-6 flex flex-col gap-3">
         {item.points.map((point) => (
           <li key={point} className="flex items-center gap-3 text-[0.97rem] text-white/90">
-            <span aria-hidden="true" className="h-px w-5 shrink-0 bg-aqua" />
+            <span aria-hidden="true" className="h-0.5 w-4 shrink-0 rounded-full bg-aqua" />
             {point}
           </li>
         ))}

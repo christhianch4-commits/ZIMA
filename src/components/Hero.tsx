@@ -23,7 +23,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-        <h1 className="max-w-[13ch] text-[clamp(2.25rem,7.6vw,6.4rem)] font-extrabold leading-[0.98] tracking-[-0.035em]">
+        <h1 className="max-w-[13ch] text-[clamp(2.1rem,9.2vw,6.4rem)] font-extrabold leading-[0.98] tracking-[-0.035em]">
           {copy.hero.titleLines.map((line, i) => (
             <span
               key={line}

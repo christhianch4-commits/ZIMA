@@ -213,6 +213,7 @@ const es = {
     bodyWhatsapp: 'Llena esto y se abre WhatsApp con tu mensaje ya escrito. Solo tienes que enviarlo.',
     name: 'Tu nombre',
     business: 'Tipo de negocio',
+    businessPlaceholder: 'Elige uno',
     businessOptions: [
       'Restaurante',
       'Pyme o empresa de servicios',
@@ -408,6 +409,7 @@ const en: Copy = {
     bodyWhatsapp: 'Fill this in and WhatsApp opens with your message already written. You only have to send it.',
     name: 'Your name',
     business: 'Type of business',
+    businessPlaceholder: 'Choose one',
     businessOptions: [
       'Restaurant',
       'Small business or service company',
