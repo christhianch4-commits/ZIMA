@@ -1,260 +1,34 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView } from 'framer-motion'
-import { Check, Layers, Route, Sparkles, TrendingUp, type LucideIcon } from 'lucide-react'
-import WordsPullUpMultiStyle from './WordsPullUpMultiStyle'
-import PillarDiagram from './PillarDiagram'
-import { useReducedMotion } from '../useReducedMotion'
 import { useCopy } from '../i18n'
-
-/**
- * The four pillars, strung along a power line.
- *
- * The mechanic is lifted straight out of the hero: the utility poles and their
- * sagging cable become the navigation. The cable energises up to whichever
- * pillar is selected, which says the thing the copy is trying to say — these
- * are one connected system, not four services sold separately.
- */
-
-/** Text lives in copy.ts; only the mark for each pillar stays here. */
-const ICONS: Record<string, LucideIcon> = {
-  build: Layers,
-  grow: TrendingUp,
-  automate: Sparkles,
-  operate: Route,
-}
-
-// Node centres as a fraction of the width: the middle of each of four columns.
-const NODES = [0.125, 0.375, 0.625, 0.875]
-const AUTO_ADVANCE_MS = 5500
-const EASE = [0.22, 1, 0.36, 1] as const
 
 export default function Services() {
   const copy = useCopy()
-  const pillars = copy.services.pillars
-  const [active, setActive] = useState(0)
-  const [userTook, setUserTook] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: '-20%' })
-  const reducedMotion = useReducedMotion()
-
-  // Moves on its own so the section has a pulse, then hands over for good the
-  // moment somebody actually engages with it.
-  useEffect(() => {
-    if (userTook || !inView || reducedMotion) return
-    const timer = window.setInterval(
-      () => setActive((current) => (current + 1) % pillars.length),
-      AUTO_ADVANCE_MS,
-    )
-    return () => window.clearInterval(timer)
-  }, [userTook, inView, reducedMotion, pillars.length])
-
-  const choose = useCallback((index: number) => {
-    setUserTook(true)
-    setActive(index)
-  }, [])
-
-  const onKeyDown = useCallback(
-    (event: React.KeyboardEvent) => {
-      const delta =
-        event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-      if (!delta) return
-      event.preventDefault()
-      const next = (active + delta + pillars.length) % pillars.length
-      choose(next)
-      const tabs = ref.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-      tabs?.[next]?.focus()
-    },
-    [active, choose, pillars.length],
-  )
-
-  const pillar = pillars[active]
-
   return (
-    <section
-      id="services"
-      className="relative w-full bg-black px-4 py-20 sm:px-6 md:px-8 md:py-28"
-    >
-      <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.15]" />
-
-      <div ref={ref} className="relative z-10 mx-auto max-w-[1400px]">
-        <p className="mb-6 text-[10px] text-primary sm:text-xs">{copy.services.label}</p>
-
-        <WordsPullUpMultiStyle
-          as="h2"
-          className="max-w-4xl text-xl font-normal leading-[1.15] sm:text-2xl md:text-3xl lg:text-4xl"
-          justify="start"
-          segments={[
-            { text: copy.services.headOne, className: 'text-[#E1E0CC]' },
-            {
-              text: copy.services.headTwo,
-              className: 'text-gray-500',
-              newLine: true,
-            },
-          ]}
-        />
-
-        {/* The line, and the poles hanging off it */}
-        <div className="relative mt-14 sm:mt-20">
-          <svg
-            className="pointer-events-none absolute inset-x-0 top-0 hidden h-14 w-full sm:block"
-            viewBox="0 0 1000 56"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M 0 16 Q 62 30, 125 16 Q 250 32, 375 16 Q 500 32, 625 16 Q 750 32, 875 16 Q 938 30, 1000 16"
-              fill="none"
-              stroke="#DEDBC8"
-              strokeOpacity="0.16"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-            />
-            {/* The live stretch is revealed with a clip rect rather than a dash
-                pattern. pathLength normalises in viewBox units while
-                non-scaling-stroke measures dashes in screen pixels, and with
-                preserveAspectRatio="none" stretching this box those two
-                disagree — the trace stops short of its node. A clip rect is
-                measured in user space, so it tracks the stretch exactly. */}
-            <defs>
-              <clipPath id="zWireClip">
-                <motion.rect
-                  x="0"
-                  y="0"
-                  height="56"
-                  initial={false}
-                  animate={{ width: NODES[active] * 1000 }}
-                  transition={{ duration: 0.9, ease: EASE }}
-                />
-              </clipPath>
-            </defs>
-            <g clipPath="url(#zWireClip)">
-              <path
-                d="M 0 16 Q 62 30, 125 16 Q 250 32, 375 16 Q 500 32, 625 16 Q 750 32, 875 16 Q 938 30, 1000 16"
-                fill="none"
-                stroke="#E1E0CC"
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-              />
-            </g>
-            {NODES.map((x, i) => (
-              <line
-                key={i}
-                x1={x * 1000}
-                y1="16"
-                x2={x * 1000}
-                y2="56"
-                stroke="#DEDBC8"
-                strokeOpacity={i === active ? 0.5 : 0.14}
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </svg>
-
-          <div
-            role="tablist"
-            aria-label={copy.services.ariaTabs}
-            onKeyDown={onKeyDown}
-            className="relative grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-2 sm:pt-14"
-          >
-            {pillars.map((item, i) => {
-              const on = i === active
-              return (
-                <button
-                  key={item.id}
-                  role="tab"
-                  aria-selected={on}
-                  aria-controls="pillar-panel"
-                  tabIndex={on ? 0 : -1}
-                  onClick={() => choose(i)}
-                  onMouseEnter={() => choose(i)}
-                  className="group flex flex-col items-center gap-2 rounded-xl px-2 py-4 text-center transition-colors duration-500"
-                >
-                  <span
-                    className="relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-500 sm:h-12 sm:w-12"
-                    style={{
-                      backgroundColor: on ? '#E1E0CC' : 'rgba(222,219,200,0.07)',
-                      boxShadow: on ? '0 0 26px rgba(222,219,200,0.35)' : 'none',
-                    }}
-                  >
-                    {(() => {
-                      const Mark = ICONS[item.id]
-                      return (
-                        <Mark
-                          className="h-4 w-4 transition-colors duration-500 sm:h-5 sm:w-5"
-                          style={{ color: on ? '#000000' : '#DEDBC8' }}
-                          strokeWidth={1.7}
-                        />
-                      )
-                    })()}
-                  </span>
-                  <span
-                    className="text-[10px] tabular-nums transition-colors duration-500 sm:text-xs"
-                    style={{ color: on ? 'rgba(222,219,200,0.7)' : '#6b6b63' }}
-                  >
-                    {item.number}
-                  </span>
-                  <span
-                    className="text-sm transition-colors duration-500 sm:text-base"
-                    style={{ color: on ? '#E1E0CC' : '#7c7a70' }}
-                  >
-                    {item.title}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+    <section id="servicios" className="border-t border-white/[0.06] py-24 md:py-32">
+      <div className="mx-auto grid max-w-page gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="text-[clamp(1.9rem,4.2vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.025em]">
+            {copy.services.heading}
+          </h2>
+          <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed">{copy.services.body}</p>
         </div>
 
-        {/* What that pillar actually covers */}
-        <div
-          id="pillar-panel"
-          role="tabpanel"
-          className="mt-8 min-h-[420px] rounded-2xl bg-[#141414] p-6 sm:mt-10 sm:p-10 md:rounded-[2rem] md:p-14"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={pillar.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="grid gap-8 md:grid-cols-12 md:gap-12"
+        <ul className="border-t border-white/[0.08]">
+          {copy.services.items.map((service) => (
+            <li
+              key={service.title}
+              className="group relative grid gap-2 border-b border-white/[0.08] py-7 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] sm:gap-10 sm:py-8"
             >
-              <div className="md:col-span-5 flex flex-col gap-6">
-                <h3
-                  className="text-xl font-normal leading-[1.15] sm:text-2xl md:text-3xl"
-                  style={{ color: '#E1E0CC' }}
-                >
-                  {pillar.tagline}
-                </h3>
-                <div className="h-44 w-full sm:h-56 md:h-64">
-                  <PillarDiagram id={pillar.id} />
-                </div>
-              </div>
-
-              <ul className="md:col-span-7 grid content-start gap-4 sm:grid-cols-2">
-                {pillar.services.map((service, i) => (
-                  <motion.li
-                    key={service}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 + i * 0.07, ease: EASE }}
-                    className="flex items-start gap-3"
-                  >
-                    <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
-                      strokeWidth={2.4}
-                    />
-                    <span className="text-xs leading-relaxed text-gray-400 sm:text-sm">
-                      {service}
-                    </span>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-aqua transition-transform duration-500 ease-out group-hover:scale-x-100"
+              />
+              <h3 className="text-[1.2rem] font-bold leading-snug tracking-[-0.01em] sm:text-[1.3rem]">
+                {service.title}
+              </h3>
+              <p className="text-[1rem] leading-relaxed">{service.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

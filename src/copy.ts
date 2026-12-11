@@ -1,17 +1,39 @@
 /**
- * Every string on the page, in both languages. Components read from here
- * through `useCopy()`, so adding a third language means adding one key at the
- * top level and nothing else.
+ * Every string on the page, in both languages. Spanish is the main language
+ * (it lives at /), English lives at /en/. Components read from here through
+ * `useCopy()`.
+ *
+ * Only facts Zima has confirmed go here: the services it sells, the kinds of
+ * business it builds for, the 65+ projects across Ecuador and Asia, and live
+ * projects that carry Zima's credit in their footer. No invented clients,
+ * prices or testimonials.
  */
 
-export type Lang = 'en' | 'es'
+export type Lang = 'es' | 'en'
 
-export interface Pillar {
+export type MockKind = 'restaurant' | 'business' | 'clinic' | 'store'
+
+export interface Industry {
   id: string
-  number: string
   title: string
-  tagline: string
-  services: string[]
+  body: string
+  points: string[]
+  mock: MockKind
+}
+
+export interface Service {
+  title: string
+  body: string
+}
+
+export interface Project {
+  name: string
+  host: string
+  url: string
+  image: string
+  kind: string
+  body: string
+  features: string[]
 }
 
 export interface Step {
@@ -20,279 +42,398 @@ export interface Step {
   body: string
 }
 
-const en = {
+const es = {
+  htmlLang: 'es',
+  ogLocale: 'es_EC',
+  langLabel: 'Read in English',
+  langShort: 'EN',
+  skip: 'Saltar al contenido',
+  meta: {
+    title: 'Zima* | Desarrollo web, apps y herramientas con IA',
+    description:
+      'Desarrollamos páginas web, aplicaciones web, herramientas con IA y tiendas online para restaurantes, pymes, consultorios y comercios. Más de 65 proyectos entre Ecuador y Asia.',
+  },
+  nav: [
+    { label: 'Para quién', href: '#para-quien' },
+    { label: 'Servicios', href: '#servicios' },
+    { label: 'Proyectos', href: '#proyectos' },
+    { label: 'Proceso', href: '#proceso' },
+  ],
+  navCta: 'Cotizar proyecto',
+  hero: {
+    titleLines: ['Webs, apps', 'y herramientas', 'que consiguen', 'clientes.'],
+    body: 'Desarrollamos con IA páginas web, aplicaciones y sistemas a la medida para restaurantes, pymes, consultorios y tiendas online. Más de 65 proyectos entregados entre Ecuador y Asia.',
+    cta: 'Cuéntanos tu proyecto',
+    ctaWhatsapp: 'Escríbenos por WhatsApp',
+    secondary: 'Ver proyectos',
+  },
+  industries: {
+    heading: 'Lo que construimos depende de tu negocio.',
+    body: 'Cada rubro necesita otra cosa de su web. Esto es lo que hacemos para cada uno.',
+    items: [
+      {
+        id: 'restaurantes',
+        title: 'Restaurantes',
+        body: 'Tu carta, tus reservas y tus pedidos en una web que se ve bien en el celular de quien ya tiene hambre.',
+        points: [
+          'Carta digital que actualizas tú mismo',
+          'Reservas y pedidos directo a tu WhatsApp',
+          'Fotos, horarios y ubicación que convencen',
+        ],
+        mock: 'restaurant',
+      },
+      {
+        id: 'pymes',
+        title: 'Pymes y empresas de servicios',
+        body: 'Una web que explica lo que haces en segundos y convierte visitas en mensajes y cotizaciones.',
+        points: [
+          'Páginas de servicios claras y rápidas',
+          'Formularios que llegan a tu WhatsApp o correo',
+          'Lista para aparecer en Google',
+        ],
+        mock: 'business',
+      },
+      {
+        id: 'salud',
+        title: 'Clínicas y médicos',
+        body: 'Herramientas y aplicaciones para tu consulta, pensadas para tu equipo y para tus pacientes.',
+        points: ['Agenda de citas en línea', 'Gestión de pacientes y turnos', 'Recordatorios automáticos'],
+        mock: 'clinic',
+      },
+      {
+        id: 'tiendas',
+        title: 'Tiendas online, dropshipping y retail',
+        body: 'Tiendas hechas para vender: catálogo, carrito, pagos y envíos, con la base lista para crecer.',
+        points: [
+          'Catálogo con búsqueda y filtros',
+          'Pagos en línea y cuenta de cliente',
+          'Panel para tus pedidos e inventario',
+        ],
+        mock: 'store',
+      },
+    ] as Industry[],
+  },
+  mocks: {
+    restaurant: { tabs: ['Entradas', 'Fuertes', 'Bebidas'], reserve: 'Reservar mesa', order: 'Pedir' },
+    business: { quote: 'Solicitar cotización', services: 'Servicios', send: 'Enviar' },
+    clinic: { title: 'Agenda', days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'], book: 'Agendar cita' },
+    store: { search: 'Buscar productos', filters: ['Todo', 'Nuevo', 'Ofertas'], add: 'Añadir', cart: 'Carrito' },
+  },
+  services: {
+    heading: 'Qué desarrollamos',
+    body: 'Usamos IA en cada etapa del desarrollo. Eso nos deja entregar más rápido sin bajar la calidad del código.',
+    items: [
+      {
+        title: 'Páginas web',
+        body: 'Rápidas, en uno o varios idiomas, y hechas para que quien entra te escriba.',
+      },
+      {
+        title: 'Aplicaciones web y sistemas fullstack',
+        body: 'Paneles, reservas, inventarios o lo que tu operación necesite, de la base de datos a la pantalla.',
+      },
+      {
+        title: 'Herramientas con IA',
+        body: 'Asistentes y automatizaciones que se encargan del trabajo repetitivo de tu equipo.',
+      },
+      {
+        title: 'Tiendas online y dropshipping',
+        body: 'Catálogo, carrito, pagos y envíos, listos para vender desde el primer día.',
+      },
+      {
+        title: 'Automatización de redes sociales',
+        body: 'Flujos en Python que publican y organizan tu contenido para que tus redes no se detengan.',
+      },
+    ] as Service[],
+  },
+  work: {
+    heading: 'Proyectos en línea, con nuestra firma al final.',
+    body: 'Dos de los más de 65 desarrollos que hemos entregado. Entra a cada uno y baja hasta el pie de página: ahí dice quién lo hizo.',
+    visit: 'Ver el sitio',
+    newTab: '(se abre en otra pestaña)',
+    items: [
+      {
+        name: 'Python Vault',
+        host: 'pythonvault.store',
+        url: 'https://pythonvault.store',
+        image: '/work/pythonvault.webp',
+        kind: 'Tienda online',
+        body: 'Tienda de accesorios para juegos de cartas: sleeves, cajas y carpetas.',
+        features: [
+          'En español y en inglés',
+          'Cuenta de cliente y carrito',
+          'Precio mayorista automático desde 12 sleeves',
+          'Pagos en línea con PayPhone',
+        ],
+      },
+      {
+        name: 'Nakama Shop',
+        host: 'nakama-shop.com',
+        url: 'https://nakama-shop.com',
+        image: '/work/nakama.webp',
+        kind: 'Tienda online',
+        body: 'Tienda de cartas Pokémon en Quito, con envíos a todo Ecuador.',
+        features: [
+          'Búsqueda y filtros por idioma, expansión y precio',
+          'Lista de deseos y programa de recompensas',
+          'En español y en inglés',
+          'Atención directa por WhatsApp',
+        ],
+      },
+    ] as Project[],
+  },
+  process: {
+    heading: 'Cómo trabajamos',
+    body: 'Cuatro pasos, y siempre sabes en cuál estamos.',
+    steps: [
+      {
+        number: '01',
+        title: 'Conversamos',
+        body: 'Nos cuentas tu negocio y lo que necesitas. Te decimos con claridad qué conviene hacer primero.',
+      },
+      {
+        number: '02',
+        title: 'Planificamos',
+        body: 'Recibes un plan con el alcance, las etapas y lo que cada parte cambia en tu negocio.',
+      },
+      {
+        number: '03',
+        title: 'Construimos',
+        body: 'Desarrollamos en ciclos cortos y ves el avance desde el primer día, no al final.',
+      },
+      {
+        number: '04',
+        title: 'Lanzamos',
+        body: 'Publicamos y te entregamos todo funcionando, con lo que necesitas para administrarlo.',
+      },
+    ] as Step[],
+  },
+  contact: {
+    heading: 'Cuéntanos qué quieres construir.',
+    body: 'Unas pocas líneas bastan. Con eso preparamos los siguientes pasos para tu proyecto.',
+    bodyWhatsapp: 'Llena esto y se abre WhatsApp con tu mensaje ya escrito. Solo tienes que enviarlo.',
+    name: 'Tu nombre',
+    business: 'Tipo de negocio',
+    businessOptions: [
+      'Restaurante',
+      'Pyme o empresa de servicios',
+      'Clínica o consultorio',
+      'Tienda online o dropshipping',
+      'Otro',
+    ],
+    message: '¿Qué necesitas?',
+    messageHint: 'Por ejemplo: una web para mi restaurante con reservas por WhatsApp',
+    email: 'Tu correo',
+    emailOptional: 'Tu correo (opcional)',
+    send: 'Enviar mensaje',
+    sendWhatsapp: 'Enviar por WhatsApp',
+    sending: 'Enviando…',
+    sent: 'Listo. Te escribimos pronto.',
+    openedWhatsapp: 'Se abrió WhatsApp con tu mensaje. Si no lo ves, revisa las ventanas emergentes.',
+    failed: 'No se pudo enviar. Escríbenos directamente a',
+    unavailable: 'El formulario todavía no está conectado.',
+    intro: 'Hola Zima, quiero cotizar un proyecto.',
+    direct: 'O escríbenos directo',
+  },
+  footer: {
+    tagline: 'Desarrollo web, aplicaciones y herramientas con IA. Desde Ecuador, para clientes en Ecuador y Asia.',
+    founded: 'Fundada por Yerika Rodriguez.',
+    rights: 'Todos los derechos reservados.',
+  },
+}
+
+export type Copy = typeof es
+
+const en: Copy = {
   htmlLang: 'en',
   ogLocale: 'en_US',
-  langLabel: 'Cambiar a espanol',
+  langLabel: 'Leer en español',
+  langShort: 'ES',
+  skip: 'Skip to content',
   meta: {
-    title: 'Zima* — Growth partner for companies that refuse to blend in',
+    title: 'Zima* | Web development, apps and AI tools',
     description:
-      'Zima builds the websites, apps and dashboards, runs the marketing that sells, and wires AI into how your team already works. A growth partner working worldwide.',
+      'We build websites, web apps, AI tools and online stores for restaurants, small businesses, clinics and retailers. More than 65 projects across Ecuador and Asia.',
   },
   nav: [
-    { label: 'Studio', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Process', href: '#process', secondary: true },
-    { label: 'Work', href: '#services', secondary: true },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Who it’s for', href: '#para-quien' },
+    { label: 'Services', href: '#servicios' },
+    { label: 'Work', href: '#proyectos' },
+    { label: 'Process', href: '#proceso' },
   ],
+  navCta: 'Get a quote',
   hero: {
-    paragraph:
-      'Zima is a growth partner for companies that refuse to blend in. We build the sites, apps and dashboards, run the marketing that sells, and wire AI into how your team already works.',
-    cta: 'Book a call',
-    whatsapp: 'Message us on WhatsApp',
+    titleLines: ['Websites, apps', 'and tools', 'that bring in', 'customers.'],
+    body: 'We use AI to build websites, apps and custom systems for restaurants, small businesses, clinics and online stores. More than 65 projects delivered across Ecuador and Asia.',
+    cta: 'Tell us about your project',
+    ctaWhatsapp: 'Message us on WhatsApp',
+    secondary: 'See our work',
   },
-  about: {
-    label: 'Growth partner',
-    headOne: 'We are Zima,',
-    headRole: 'a growth partner.',
-    headTwo: 'We design, build and scale the digital side of your business.',
-    body: "Founded by Yerika Rodriguez, we work as an extension of your team rather than a vendor kept at arm's length. Strategy, design, engineering and paid growth sit in the same room, so the site, the app, the dashboards and the campaigns are built to feed each other instead of competing for the same budget.",
+  industries: {
+    heading: 'What we build depends on your business.',
+    body: 'Every kind of business needs something different from its site. Here is what we build for each.',
+    items: [
+      {
+        id: 'restaurantes',
+        title: 'Restaurants',
+        body: 'Your menu, bookings and orders on a site that looks right on the phone of someone who is already hungry.',
+        points: [
+          'A digital menu you can update yourself',
+          'Bookings and orders straight to your WhatsApp',
+          'Photos, hours and directions that convince',
+        ],
+        mock: 'restaurant',
+      },
+      {
+        id: 'pymes',
+        title: 'Small businesses and service companies',
+        body: 'A site that explains what you do in seconds and turns visits into messages and quote requests.',
+        points: [
+          'Clear, fast service pages',
+          'Forms that land in your WhatsApp or inbox',
+          'Ready to show up on Google',
+        ],
+        mock: 'business',
+      },
+      {
+        id: 'salud',
+        title: 'Clinics and doctors',
+        body: 'Tools and apps for your practice, designed for your staff and for your patients.',
+        points: ['Online appointment booking', 'Patient and shift management', 'Automatic reminders'],
+        mock: 'clinic',
+      },
+      {
+        id: 'tiendas',
+        title: 'Online stores, dropshipping and retail',
+        body: 'Stores built to sell: catalog, cart, payments and shipping, with the foundations to grow.',
+        points: [
+          'Catalog with search and filters',
+          'Online payments and customer accounts',
+          'A dashboard for your orders and stock',
+        ],
+        mock: 'store',
+      },
+    ],
+  },
+  mocks: {
+    restaurant: { tabs: ['Starters', 'Mains', 'Drinks'], reserve: 'Book a table', order: 'Order' },
+    business: { quote: 'Request a quote', services: 'Services', send: 'Send' },
+    clinic: { title: 'Schedule', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], book: 'Book appointment' },
+    store: { search: 'Search products', filters: ['All', 'New', 'Deals'], add: 'Add', cart: 'Cart' },
+  },
+  services: {
+    heading: 'What we build',
+    body: 'We use AI at every stage of development. It lets us deliver faster without lowering the quality of the code.',
+    items: [
+      { title: 'Websites', body: 'Fast, in one language or several, and made so visitors get in touch.' },
+      {
+        title: 'Web apps and full-stack systems',
+        body: 'Dashboards, bookings, inventory or whatever your operation needs, from the database to the screen.',
+      },
+      { title: 'AI tools', body: 'Assistants and automations that take repetitive work off your team.' },
+      {
+        title: 'Online stores and dropshipping',
+        body: 'Catalog, cart, payments and shipping, ready to sell from day one.',
+      },
+      {
+        title: 'Social media automation',
+        body: 'Python workflows that publish and organise your content so your channels never stall.',
+      },
+    ],
+  },
+  work: {
+    heading: 'Live projects, with our credit at the bottom.',
+    body: 'Two of the more than 65 projects we have delivered. Open either one and scroll to the footer: it says who built it.',
+    visit: 'Visit the site',
+    newTab: '(opens in a new tab)',
+    items: [
+      {
+        name: 'Python Vault',
+        host: 'pythonvault.store',
+        url: 'https://pythonvault.store',
+        image: '/work/pythonvault.webp',
+        kind: 'Online store',
+        body: 'A store for trading card game accessories: sleeves, deck boxes and binders.',
+        features: [
+          'In Spanish and English',
+          'Customer accounts and cart',
+          'Automatic wholesale pricing from 12 sleeves',
+          'Online payments with PayPhone',
+        ],
+      },
+      {
+        name: 'Nakama Shop',
+        host: 'nakama-shop.com',
+        url: 'https://nakama-shop.com',
+        image: '/work/nakama.webp',
+        kind: 'Online store',
+        body: 'A Pokémon card store in Quito, shipping across Ecuador.',
+        features: [
+          'Search and filters by language, set and price',
+          'Wishlist and rewards program',
+          'In Spanish and English',
+          'Direct help on WhatsApp',
+        ],
+      },
+    ],
   },
   process: {
-    label: 'How we work',
-    headOne: 'Four steps, and you always know which one we are on.',
-    headTwo: 'No black box, no monthly mystery.',
+    heading: 'How we work',
+    body: 'Four steps, and you always know which one we are on.',
     steps: [
       {
         number: '01',
-        title: 'Diagnose',
-        body: 'We look at what you already have running: traffic, funnel, product, team. You leave with a plain reading of what is costing you growth, whether or not you hire us.',
+        title: 'We talk',
+        body: 'You tell us about your business and what you need. We tell you plainly what to do first.',
       },
       {
         number: '02',
-        title: 'Plan',
-        body: 'One page, ranked by impact against effort. What we do first, what we deliberately leave for later, and the number each move is meant to change.',
+        title: 'We plan',
+        body: 'You get a plan with the scope, the stages and what each part changes for your business.',
       },
       {
         number: '03',
-        title: 'Build',
-        body: 'We ship in short cycles with the work visible from day one. You watch the site, the app or the campaign come together instead of waiting for a reveal.',
+        title: 'We build',
+        body: 'We work in short cycles and you see progress from day one, not at the end.',
       },
       {
         number: '04',
-        title: 'Scale',
-        body: 'What worked gets systematised and handed over: documentation, training and dashboards, so it keeps running with or without us.',
+        title: 'We launch',
+        body: 'We go live and hand everything over working, with what you need to run it.',
       },
-    ] as Step[],
-  },
-  services: {
-    label: 'What we do',
-    headOne: 'Four pillars, wired into one system.',
-    headTwo: 'Build it, grow it, automate it, run it.',
-    ariaTabs: 'Service pillars',
-    pillars: [
-      {
-        id: 'build',
-        number: '01',
-        title: 'Build',
-        tagline: 'Everything the business runs on, built properly.',
-        services: [
-          'Websites that load fast and actually convert',
-          'Web and mobile apps, brief to store',
-          'Dashboards that answer the question you really asked',
-          'Custom digital solutions when nothing off the shelf fits',
-        ],
-      },
-      {
-        id: 'grow',
-        number: '02',
-        title: 'Grow',
-        tagline: 'Marketing that answers to revenue, not to vanity metrics.',
-        services: [
-          'Performance marketing across every paid channel',
-          'Social growth with a content engine behind it',
-          'Sales-focused funnels and lifecycle flows',
-          'Creative testing loops that never stall',
-        ],
-      },
-      {
-        id: 'automate',
-        number: '03',
-        title: 'Automate',
-        tagline: 'AI wired into how your team already works.',
-        services: [
-          'AI implementation across your existing stack',
-          'Agents that absorb the repetitive work',
-          'Research and reporting that took days, in minutes',
-          'Tooling your team will actually adopt',
-        ],
-      },
-      {
-        id: 'operate',
-        number: '04',
-        title: 'Operate',
-        tagline: 'The discipline that keeps all of it shipping.',
-        services: [
-          'Project management from kickoff to handover',
-          'Team training and enablement',
-          'Process and methodology optimisation',
-          'Full project development, brief to launch',
-        ],
-      },
-    ] as Pillar[],
+    ],
   },
   contact: {
-    label: 'Start here',
-    heading: 'Tell us where the growth has stalled.',
-    body: 'One call, no deck. We look at what you have running, say plainly what we would change first, and you decide whether it is worth doing together.',
-    caption: 'Above the noise.',
-    name: 'Name',
-    email: 'Email',
-    company: 'Company',
-    message: 'What are you trying to move?',
-    send: 'Send',
-    sending: 'Sending',
-    sent: 'Thanks. We reply within one business day.',
-    failed: 'That did not go through. Write to us directly at',
-    openedWhatsApp: 'Your message is ready in WhatsApp. Just press send.',
-    whatsappIntro: 'Hi Zima, I would like to talk about my business.',
+    heading: 'Tell us what you want to build.',
+    body: 'A few lines are enough. We use them to prepare the next steps for your project.',
+    bodyWhatsapp: 'Fill this in and WhatsApp opens with your message already written. You only have to send it.',
+    name: 'Your name',
+    business: 'Type of business',
+    businessOptions: [
+      'Restaurant',
+      'Small business or service company',
+      'Clinic or practice',
+      'Online store or dropshipping',
+      'Other',
+    ],
+    message: 'What do you need?',
+    messageHint: 'For example: a site for my restaurant with bookings on WhatsApp',
+    email: 'Your email',
+    emailOptional: 'Your email (optional)',
+    send: 'Send message',
+    sendWhatsapp: 'Send on WhatsApp',
+    sending: 'Sending…',
+    sent: 'Done. We will write back soon.',
+    openedWhatsapp: 'WhatsApp opened with your message. If you do not see it, check for blocked pop-ups.',
+    failed: 'It could not be sent. Write to us directly at',
+    unavailable: 'The form is not connected yet.',
+    intro: 'Hi Zima, I would like a quote for a project.',
+    direct: 'Or write to us directly',
   },
   footer: {
-    tagline: 'A growth partner for companies that refuse to blend in.',
-    siteTitle: 'Site',
-    reachTitle: 'Reach us',
+    tagline: 'Web development, apps and AI tools. From Ecuador, for clients in Ecuador and Asia.',
+    founded: 'Founded by Yerika Rodriguez.',
     rights: 'All rights reserved.',
-    whatsapp: 'WhatsApp',
   },
 }
 
-const es: typeof en = {
-  htmlLang: 'es',
-  ogLocale: 'es_ES',
-  langLabel: 'Switch to English',
-  meta: {
-    title: 'Zima* — Growth partner para empresas que no pasan desapercibidas',
-    description:
-      'Zima construye los sitios, las apps y los dashboards, mueve el marketing que vende, y conecta la IA a como tu equipo ya trabaja. Un growth partner que trabaja en todo el mundo.',
-  },
-  nav: [
-    { label: 'Estudio', href: '#about' },
-    { label: 'Servicios', href: '#services' },
-    { label: 'Proceso', href: '#process', secondary: true },
-    { label: 'Trabajo', href: '#services', secondary: true },
-    { label: 'Contacto', href: '#contact' },
-  ],
-  hero: {
-    paragraph:
-      'Zima es un growth partner para empresas que se niegan a pasar desapercibidas. Construimos los sitios, las apps y los dashboards, movemos el marketing que vende, y conectamos la IA a como tu equipo ya trabaja.',
-    cta: 'Agenda una llamada',
-    whatsapp: 'Escríbenos por WhatsApp',
-  },
-  about: {
-    label: 'Growth partner',
-    headOne: 'Somos Zima,',
-    headRole: 'un growth partner.',
-    headTwo: 'Diseñamos, construimos y escalamos el lado digital de tu negocio.',
-    body: 'Fundada por Yerika Rodriguez, trabajamos como una extensión de tu equipo y no como un proveedor a distancia. Estrategia, diseño, ingeniería y crecimiento pagado se sientan en la misma sala, así que el sitio, la app, los dashboards y las campañas se construyen para alimentarse entre sí en vez de competir por el mismo presupuesto.',
-  },
-  process: {
-    label: 'Cómo trabajamos',
-    headOne: 'Cuatro pasos, y siempre sabes en cuál estamos.',
-    headTwo: 'Sin caja negra ni misterio mensual.',
-    steps: [
-      {
-        number: '01',
-        title: 'Diagnóstico',
-        body: 'Miramos lo que ya tienes en marcha: tráfico, embudo, producto, equipo. Te llevas una lectura clara de qué te está costando crecimiento, nos contrates o no.',
-      },
-      {
-        number: '02',
-        title: 'Plan',
-        body: 'Una sola página, ordenada por impacto contra esfuerzo. Qué hacemos primero, qué dejamos a propósito para después, y qué número debe mover cada movimiento.',
-      },
-      {
-        number: '03',
-        title: 'Construcción',
-        body: 'Entregamos en ciclos cortos y con el trabajo a la vista desde el primer día. Ves el sitio, la app o la campaña mientras se arma, no en una presentación final.',
-      },
-      {
-        number: '04',
-        title: 'Escala',
-        body: 'Lo que funcionó se sistematiza y se entrega: documentación, capacitación y dashboards, para que siga corriendo con o sin nosotros.',
-      },
-    ] as Step[],
-  },
-  services: {
-    label: 'Lo que hacemos',
-    headOne: 'Cuatro pilares, conectados en un mismo sistema.',
-    headTwo: 'Constrúyelo, hazlo crecer, automatízalo, opéralo.',
-    ariaTabs: 'Pilares de servicio',
-    pillars: [
-      {
-        id: 'build',
-        number: '01',
-        title: 'Construir',
-        tagline: 'Todo aquello sobre lo que corre el negocio, bien construido.',
-        services: [
-          'Sitios web que cargan rápido y de verdad convierten',
-          'Apps web y móviles, del brief a la tienda',
-          'Dashboards que responden la pregunta que en serio hiciste',
-          'Soluciones digitales a medida cuando nada estándar encaja',
-        ],
-      },
-      {
-        id: 'grow',
-        number: '02',
-        title: 'Crecer',
-        tagline: 'Marketing que responde ante ingresos, no ante métricas de vanidad.',
-        services: [
-          'Marketing de resultados en todos los canales pagados',
-          'Crecimiento en redes con un motor de contenido detrás',
-          'Embudos y flujos de ciclo de vida enfocados a la venta',
-          'Ciclos de prueba creativa que nunca se estancan',
-        ],
-      },
-      {
-        id: 'automate',
-        number: '03',
-        title: 'Automatizar',
-        tagline: 'IA conectada a la forma en que tu equipo ya trabaja.',
-        services: [
-          'Implementación de IA sobre tu stack actual',
-          'Agentes que absorben el trabajo repetitivo',
-          'Investigación y reportes que tomaban días, en minutos',
-          'Herramientas que tu equipo sí va a adoptar',
-        ],
-      },
-      {
-        id: 'operate',
-        number: '04',
-        title: 'Operar',
-        tagline: 'La disciplina que mantiene todo esto entregando.',
-        services: [
-          'Gestión de proyecto del arranque a la entrega',
-          'Capacitación y habilitación del equipo',
-          'Optimización de procesos y metodologías',
-          'Desarrollo de proyecto completo, del brief al lanzamiento',
-        ],
-      },
-    ] as Pillar[],
-  },
-  contact: {
-    label: 'Empieza aquí',
-    heading: 'Cuéntanos dónde se frenó el crecimiento.',
-    body: 'Una llamada, sin presentación. Miramos lo que tienes corriendo, te decimos sin rodeos qué cambiaríamos primero, y tú decides si vale la pena hacerlo juntos.',
-    caption: 'Por encima del ruido.',
-    name: 'Nombre',
-    email: 'Correo',
-    company: 'Empresa',
-    message: '¿Qué quieres mover?',
-    send: 'Enviar',
-    sending: 'Enviando',
-    sent: 'Gracias. Respondemos en un día hábil.',
-    failed: 'No se pudo enviar. Escríbenos directo a',
-    openedWhatsApp: 'Tu mensaje quedó listo en WhatsApp. Solo presiona enviar.',
-    whatsappIntro: 'Hola Zima, quiero hablar sobre mi negocio.',
-  },
-  footer: {
-    tagline: 'Un growth partner para empresas que se niegan a pasar desapercibidas.',
-    siteTitle: 'Sitio',
-    reachTitle: 'Escríbenos',
-    rights: 'Todos los derechos reservados.',
-    whatsapp: 'WhatsApp',
-  },
-}
-
-export const COPY = { en, es }
-export type Copy = typeof en
+export const COPY: Record<Lang, Copy> = { es, en }

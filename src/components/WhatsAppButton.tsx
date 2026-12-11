@@ -13,10 +13,10 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={whatsappHref(copy.contact.whatsappIntro)}
+      href={whatsappHref(copy.contact.intro)}
       target="_blank"
       rel="noreferrer noopener"
-      aria-label={copy.hero.whatsapp}
+      aria-label={copy.hero.ctaWhatsapp}
       onClick={() => track('whatsapp_click', { place: 'floating' })}
       className="wa-float fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-black shadow-[0_8px_30px_rgba(0,0,0,0.45)] sm:bottom-6 sm:right-6"
       style={{ marginBottom: 'env(safe-area-inset-bottom)' }}

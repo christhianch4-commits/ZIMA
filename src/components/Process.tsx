@@ -1,80 +1,65 @@
-import { useRef } from 'react'
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import WordsPullUpMultiStyle from './WordsPullUpMultiStyle'
+import { useRef, useState } from 'react'
+import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { useCopy } from '../i18n'
+import { useReducedMotion } from '../useReducedMotion'
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
-/**
- * The four steps of an engagement, on a line that fills as you scroll past.
- * Different mechanic from the services tabs on purpose: that one you drive,
- * this one just tracks where you already are.
- */
+/** Four steps along one cyan line that fills as you read down the section. */
 export default function Process() {
   const copy = useCopy()
-  const trackRef = useRef<HTMLOListElement>(null)
+  const steps = copy.process.steps
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  const [reached, setReached] = useState(-1)
 
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ['start 0.85', 'end 0.6'],
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    setReached(Math.floor(value * (steps.length - 1) + 0.05))
   })
-  const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 })
-  const height = useTransform(fill, (value) => `${Math.min(1, Math.max(0, value)) * 100}%`)
 
   return (
-    <section
-      id="process"
-      className="relative w-full bg-black px-4 py-20 sm:px-6 md:px-8 md:py-28"
-    >
-      <div className="relative z-10 mx-auto max-w-[1400px]">
-        <p className="mb-6 text-[10px] text-primary sm:text-xs">{copy.process.label}</p>
+    <section id="proceso" className="border-t border-white/[0.06] py-24 md:py-32">
+      <div className="mx-auto max-w-page px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <h2 className="text-[clamp(1.9rem,4.2vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.025em]">
+            {copy.process.heading}
+          </h2>
+          <p className="mt-5 text-[1.05rem] leading-relaxed">{copy.process.body}</p>
+        </div>
 
-        <WordsPullUpMultiStyle
-          as="h2"
-          className="max-w-4xl text-xl font-normal leading-[1.15] sm:text-2xl md:text-3xl lg:text-4xl"
-          justify="start"
-          segments={[
-            { text: copy.process.headOne, className: 'text-[#E1E0CC]' },
-            { text: copy.process.headTwo, className: 'text-gray-500', newLine: true },
-          ]}
-        />
-
-        <ol ref={trackRef} className="relative mt-14 sm:mt-20">
-          {/* the rail, and the part of it you have already travelled */}
-          <div className="absolute bottom-0 left-[15px] top-2 w-px bg-primary/10 sm:left-[19px]" />
+        <div ref={ref} className="relative mt-16">
+          {/* Track: horizontal on wide screens, vertical on phones. */}
+          <div aria-hidden="true" className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/10 md:left-0 md:top-[7px] md:h-px md:w-full" />
           <motion.div
-            style={{ height }}
-            className="absolute left-[15px] top-2 w-px origin-top bg-primary/70 sm:left-[19px]"
+            aria-hidden="true"
+            style={reduced ? undefined : { scaleY: progress }}
+            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px origin-top bg-aqua md:hidden"
+          />
+          <motion.div
+            aria-hidden="true"
+            style={reduced ? undefined : { scaleX: progress }}
+            className="absolute left-0 top-[7px] hidden h-px w-full origin-left bg-aqua md:block"
           />
 
-          {copy.process.steps.map((step, i) => (
-            <motion.li
-              key={step.number}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
-              className="relative grid gap-3 pb-14 pl-12 last:pb-0 sm:pl-16 md:grid-cols-12 md:gap-8"
-            >
-              <span
-                className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-black text-[10px] tabular-nums ring-1 ring-primary/20 sm:h-10 sm:w-10 sm:text-xs"
-                style={{ color: '#E1E0CC' }}
-              >
-                {step.number}
-              </span>
-
-              <h3
-                className="text-lg font-normal leading-tight md:col-span-4 md:text-xl lg:text-2xl"
-                style={{ color: '#E1E0CC' }}
-              >
-                {step.title}
-              </h3>
-              <p className="max-w-2xl text-xs leading-relaxed text-gray-400 md:col-span-8 sm:text-sm">
-                {step.body}
-              </p>
-            </motion.li>
-          ))}
-        </ol>
+          <ol className="grid gap-12 md:grid-cols-4 md:gap-8">
+            {steps.map((step, i) => {
+              const on = reduced || i <= reached
+              return (
+                <li key={step.number} className="relative pl-10 md:pl-0 md:pt-12">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-0.5 h-[15px] w-[15px] rounded-full border transition-colors duration-300 md:top-0 ${
+                      on ? 'border-aqua bg-aqua' : 'border-white/25 bg-carbon'
+                    }`}
+                  />
+                  <span className="font-display text-[0.95rem] font-bold text-aqua">{step.number}</span>
+                  <h3 className="mt-2 text-[1.35rem] font-bold tracking-[-0.01em]">{step.title}</h3>
+                  <p className="mt-3 text-[0.98rem] leading-relaxed">{step.body}</p>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   )

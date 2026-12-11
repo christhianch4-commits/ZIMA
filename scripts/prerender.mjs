@@ -3,7 +3,7 @@
  *
  * Search engines can only rank a URL that exists. A single page that swaps its
  * text with JavaScript offers them one URL and one language to index, however
- * good the translation is. This writes /index.html and /es/index.html, each
+ * good the translation is. This writes /index.html (Spanish) and /en/index.html, each
  * with the full markup, its own head, and hreflang pointing at the other.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -24,11 +24,11 @@ for (const lang of LANGS) {
   const { html, head } = render(lang)
 
   const page = template
-    .replace('<html lang="en"', `<html lang="${lang}"`)
+    .replace('<html lang="es"', `<html lang="${lang}"`)
     .replace('<!--app-head-->', head)
     .replace('<!--app-html-->', html)
 
-  const outDir = lang === 'en' ? dist : resolve(dist, lang)
+  const outDir = lang === 'es' ? dist : resolve(dist, lang)
   mkdirSync(outDir, { recursive: true })
   writeFileSync(resolve(outDir, 'index.html'), page)
   console.log(`  ${lang} -> ${resolve(outDir, 'index.html').replace(root + '/', '')}`)
@@ -41,7 +41,7 @@ writeFileSync(
 )
 
 const today = new Date().toISOString().slice(0, 10)
-const path = (lang) => `${origin}${lang === 'es' ? '/es/' : '/'}`
+const path = (lang) => `${origin}${lang === 'en' ? '/en/' : '/'}`
 const urls = LANGS.map((lang) => {
   const alts = LANGS.map(
     (code) =>

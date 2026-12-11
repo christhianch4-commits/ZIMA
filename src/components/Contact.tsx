@@ -1,44 +1,45 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState, type FormEvent } from 'react'
 import { ArrowRight, Loader2 } from 'lucide-react'
-import GrowthPanel from './GrowthPanel'
 import { useCopy } from '../i18n'
 import { EMAIL, FORM_ENDPOINT, WHATSAPP, whatsappHref } from '../site'
 import { track } from '../analytics'
-import type { Scene } from '../useScene'
-
-const EASE = [0.22, 1, 0.36, 1] as const
 
 type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error'
 
 const FIELD =
-  'w-full rounded-lg border border-primary/15 bg-black/40 px-4 py-3 text-xs text-[#E1E0CC] outline-none transition-colors duration-300 placeholder:text-gray-600 focus:border-primary/50 sm:text-sm'
+  'w-full rounded-lg border border-white/10 bg-carbon px-4 py-3.5 text-[0.97rem] font-normal text-white outline-none transition-colors duration-200 placeholder:text-white/30 hover:border-white/20 focus:border-aqua'
 
-/** Closing band: the curve from earlier comes back as the argument to act. */
-export default function Contact({ scene }: { scene: Scene }) {
+const LABEL = 'mb-2 block text-[0.88rem] font-medium text-white/85'
+
+export default function Contact() {
   const copy = useCopy()
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-100px' })
+  const c = copy.contact
   const [status, setStatus] = useState<Status>('idle')
+  // WhatsApp is where clients answer fastest, so when there is a number and no
+  // form backend the form becomes a pre-written WhatsApp message.
+  const viaWhatsapp = !FORM_ENDPOINT && Boolean(WHATSAPP)
+  const connected = Boolean(FORM_ENDPOINT || WHATSAPP || EMAIL)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
-
-    track('contact_submit', { company: data.company ? 'yes' : 'no' })
+    track('contact_submit', { business: data.business || 'none' })
     setStatus('sending')
 
-    // With no endpoint configured the form still has to deliver the lead.
-    // WhatsApp first: it is where clients in Ecuador answer fastest, and the
-    // message arrives already written. Mail is the fallback.
     if (!FORM_ENDPOINT) {
       const lines = [
+        c.intro,
+        '',
+        `${c.business}: ${data.business}`,
         data.message,
         '',
-        `${data.name}${data.company ? ` · ${data.company}` : ''}`,
+        data.name,
         data.email,
-      ].join('\n')
+      ]
+        .filter((line) => line !== undefined)
+        .join('\n')
+        .trim()
 
       if (WHATSAPP) {
         track('whatsapp_click', { place: 'form' })
@@ -46,14 +47,12 @@ export default function Contact({ scene }: { scene: Scene }) {
         setStatus('whatsapp')
         return
       }
-
       if (EMAIL) {
-        const subject = encodeURIComponent(`${data.company || data.name} · Zima`)
+        const subject = encodeURIComponent(`${data.business} · ${data.name}`)
         window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(lines)}`
         setStatus('sent')
         return
       }
-
       setStatus('error')
       return
     }
@@ -72,134 +71,135 @@ export default function Contact({ scene }: { scene: Scene }) {
   }
 
   return (
-    <section id="contact" className="w-full bg-black px-4 pb-20 sm:px-6 md:px-8 md:pb-28">
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 24 }}
-        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-        transition={{ duration: 0.8, ease: EASE }}
-        className="mx-auto grid max-w-[1400px] overflow-hidden rounded-2xl bg-[#141414] md:grid-cols-2 md:rounded-[2rem]"
-      >
-        <div className="relative min-h-[300px] overflow-hidden md:min-h-[560px]">
-          <GrowthPanel scene={scene} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-          <p
-            className="absolute bottom-5 left-6 z-10 text-sm sm:text-base"
-            style={{ color: '#E1E0CC' }}
-          >
-            {copy.contact.caption}
+    <section id="contacto" className="relative overflow-hidden border-t border-white/[0.06] py-24 md:py-32">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10"
+        style={{ background: 'radial-gradient(50% 60% at 15% 80%, rgba(0,206,209,0.09), transparent 70%)' }}
+      />
+      <div className="mx-auto grid max-w-page gap-14 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+        <div>
+          <h2 className="text-[clamp(2.1rem,5vw,3.9rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
+            {c.heading}
+          </h2>
+          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed">
+            {viaWhatsapp ? c.bodyWhatsapp : c.body}
           </p>
+
+          {(WHATSAPP || EMAIL) && (
+            <div className="mt-10">
+              <p className="text-[0.9rem] text-growth">{c.direct}</p>
+              <ul className="mt-3 flex flex-col gap-2 text-[1.05rem] font-medium text-white">
+                {WHATSAPP && (
+                  <li>
+                    <a
+                      href={whatsappHref(c.intro)}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      onClick={() => track('whatsapp_click', { place: 'contact' })}
+                      className="underline decoration-aqua/50 underline-offset-4 hover:decoration-aqua"
+                    >
+                      WhatsApp +{WHATSAPP}
+                    </a>
+                  </li>
+                )}
+                {EMAIL && (
+                  <li>
+                    <a href={`mailto:${EMAIL}`} className="underline decoration-aqua/50 underline-offset-4 hover:decoration-aqua">
+                      {EMAIL}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
         </div>
 
-        <div className="flex flex-col justify-center gap-6 p-8 sm:p-12 md:p-14">
-          <p className="text-[10px] text-primary sm:text-xs">{copy.contact.label}</p>
-
-          <h2
-            className="text-2xl font-normal leading-[1.05] sm:text-3xl md:text-4xl"
-            style={{ color: '#E1E0CC' }}
-          >
-            {copy.contact.heading}
-          </h2>
-
-          <p className="max-w-md text-xs leading-relaxed text-gray-400 sm:text-sm">
-            {copy.contact.body}
-          </p>
-
-          <form onSubmit={onSubmit} className="mt-2 flex flex-col gap-3">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="sr-only" htmlFor="zc-name">
-                {copy.contact.name}
-              </label>
-              <input
-                id="zc-name"
-                name="name"
-                required
-                autoComplete="name"
-                placeholder={copy.contact.name}
-                className={FIELD}
-              />
-
-              <label className="sr-only" htmlFor="zc-email">
-                {copy.contact.email}
-              </label>
-              <input
-                id="zc-email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder={copy.contact.email}
-                className={FIELD}
-              />
+        <form
+          onSubmit={onSubmit}
+          className="flex flex-col gap-5 rounded-2xl border border-white/[0.08] bg-surface p-6 sm:p-8"
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="zc-name" className={LABEL}>{c.name}</label>
+              <input id="zc-name" name="name" required autoComplete="name" className={FIELD} />
             </div>
+            <div>
+              <label htmlFor="zc-business" className={LABEL}>{c.business}</label>
+              <select id="zc-business" name="business" required defaultValue="" className={`${FIELD} appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10`}
+                style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300CED1' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}
+              >
+                <option value="" disabled>
+                  —
+                </option>
+                {c.businessOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-            <label className="sr-only" htmlFor="zc-company">
-              {copy.contact.company}
-            </label>
-            <input
-              id="zc-company"
-              name="company"
-              autoComplete="organization"
-              placeholder={copy.contact.company}
-              className={FIELD}
-            />
-
-            <label className="sr-only" htmlFor="zc-message">
-              {copy.contact.message}
-            </label>
+          <div>
+            <label htmlFor="zc-message" className={LABEL}>{c.message}</label>
             <textarea
               id="zc-message"
               name="message"
               required
-              rows={3}
-              placeholder={copy.contact.message}
+              rows={4}
+              placeholder={c.messageHint}
               className={`${FIELD} resize-none`}
             />
+          </div>
 
-            <button
-              type="submit"
-              disabled={status === 'sending'}
-              className="group mt-1 flex w-fit items-center gap-2 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-medium text-black transition-all duration-300 hover:gap-3 disabled:opacity-60 sm:text-base"
-            >
-              {status === 'sending' ? copy.contact.sending : copy.contact.send}
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10">
-                {status === 'sending' ? (
-                  <Loader2
-                    className="h-4 w-4 animate-spin"
-                    style={{ color: '#E1E0CC' }}
-                  />
-                ) : (
-                  <ArrowRight className="h-4 w-4" style={{ color: '#E1E0CC' }} />
-                )}
-              </span>
-            </button>
+          <div>
+            <label htmlFor="zc-email" className={LABEL}>{viaWhatsapp ? c.emailOptional : c.email}</label>
+            <input
+              id="zc-email"
+              name="email"
+              type="email"
+              required={!viaWhatsapp}
+              autoComplete="email"
+              spellCheck={false}
+              className={FIELD}
+            />
+          </div>
 
-            <p aria-live="polite" className="min-h-[18px] text-xs text-gray-400">
-              {status === 'sent' && copy.contact.sent}
-              {status === 'whatsapp' && copy.contact.openedWhatsApp}
-              {status === 'error' && (EMAIL || WHATSAPP) && (
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="press group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-7 py-4 text-[0.98rem] font-semibold text-carbon hover:bg-white disabled:opacity-60 sm:w-fit"
+          >
+            {status === 'sending' ? c.sending : viaWhatsapp ? c.sendWhatsapp : c.send}
+            {status === 'sending' ? (
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+            ) : (
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            )}
+          </button>
+
+          <p aria-live="polite" className="min-h-[1.25rem] text-[0.92rem] text-white/80">
+            {status === 'sent' && c.sent}
+            {status === 'whatsapp' && c.openedWhatsapp}
+            {status === 'error' &&
+              (connected ? (
                 <>
-                  {copy.contact.failed}{' '}
+                  {c.failed}{' '}
                   {EMAIL ? (
-                    <a href={`mailto:${EMAIL}`} className="text-primary underline">
-                      {EMAIL}
-                    </a>
+                    <a href={`mailto:${EMAIL}`} className="text-aqua underline">{EMAIL}</a>
                   ) : (
-                    <a
-                      href={whatsappHref(copy.contact.whatsappIntro)}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="text-primary underline"
-                    >
+                    <a href={whatsappHref(c.intro)} target="_blank" rel="noreferrer noopener" className="text-aqua underline">
                       WhatsApp
                     </a>
                   )}
                 </>
-              )}
-            </p>
-          </form>
-        </div>
-      </motion.div>
+              ) : (
+                c.unavailable
+              ))}
+          </p>
+        </form>
+      </div>
     </section>
   )
 }

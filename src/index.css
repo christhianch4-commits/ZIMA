@@ -2,58 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  font-family: 'Almarai', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
-    'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: #000000;
-  color: #e1e0cc;
+  @apply bg-carbon font-sans font-light text-growth;
   overflow-x: hidden;
 }
+
+h1, h2, h3 {
+  @apply font-display text-white;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 
-/* Grain used as an overlay on top of the hero plate. */
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-}
-
-/* Softer grain used as a background texture in the Features section. */
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilterSoft'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilterSoft)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 220px 220px;
-}
-
 /* Keyboard users need to see where they are; mouse users never see this. */
 :focus-visible {
-  outline: 2px solid #dedbc8;
+  outline: 2px solid #00ced1;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background-color: #dedbc8;
-  color: #000000;
+  background-color: #00ced1;
+  color: #1a1a1b;
 }
 
-/* Floating WhatsApp: answers the press, lifts a little on hover where hover
-   exists, and arrives once without movement for people who asked for less. */
+/* ---- Hero load sequence. Pure CSS so it plays from the prerendered HTML
+   without waiting for JavaScript. ---- */
+.rise {
+  animation: rise 900ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.35em); }
+}
+
+/* Kinetic lines draw once, staggered. pathLength="1" on each path. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1800ms var(--ease-in-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* A small pulse of light that travels each line after it is drawn. */
+.travel {
+  stroke-dasharray: 0.06 1;
+  stroke-dashoffset: 1.06;
+  opacity: 0;
+  animation: travel 5.5s linear infinite;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes travel {
+  0% { stroke-dashoffset: 1.06; opacity: 0; }
+  8% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: fade 300ms ease both; }
+  .draw { animation: none; stroke-dashoffset: 0; }
+  .travel { display: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+/* Buttons answer the press. Hover lift only where hover exists. */
+.press {
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease;
+}
+.press:active { transform: scale(0.97); }
+
+/* Floating WhatsApp. */
 .wa-float {
-  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  animation: wa-in 400ms cubic-bezier(0.23, 1, 0.32, 1) 1.2s both;
+  transition: transform 160ms var(--ease-out);
+  animation: wa-in 400ms var(--ease-out) 1.2s both;
 }
 .wa-float:active { transform: scale(0.95); }
 @media (hover: hover) and (pointer: fine) {
@@ -63,7 +106,12 @@ body {
   from { opacity: 0; transform: translateY(8px) scale(0.92); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wa-float { animation: wa-fade 200ms ease 1.2s both; }
+  .wa-float { animation: fade 200ms ease 1.2s both; }
   .wa-float:hover { transform: none; }
 }
-@keyframes wa-fade { from { opacity: 0; } }
+
+/* Fine dot grid used behind the sticky browser frame. */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

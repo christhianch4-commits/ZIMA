@@ -10,15 +10,18 @@ import {
 import { COPY, type Copy, type Lang } from './copy'
 import { track } from './analytics'
 
-/** Spanish lives under /es/. The path is the single source of truth. */
-export const ES_PREFIX = '/es'
+/**
+ * Spanish is the main language and lives at /. English lives under /en/.
+ * The path is the single source of truth.
+ */
+export const EN_PREFIX = '/en'
 
 export function langFromPath(pathname: string): Lang {
-  return pathname === ES_PREFIX || pathname.startsWith(`${ES_PREFIX}/`) ? 'es' : 'en'
+  return pathname === EN_PREFIX || pathname.startsWith(`${EN_PREFIX}/`) ? 'en' : 'es'
 }
 
 export function pathForLang(lang: Lang): string {
-  return lang === 'es' ? `${ES_PREFIX}/` : '/'
+  return lang === 'en' ? `${EN_PREFIX}/` : '/'
 }
 
 /**
@@ -28,7 +31,7 @@ export function pathForLang(lang: Lang): string {
  * throw the whole tree away and rebuild it.
  */
 function detect(): Lang {
-  if (typeof window === 'undefined') return 'en'
+  if (typeof window === 'undefined') return 'es'
   return langFromPath(window.location.pathname)
 }
 
@@ -56,7 +59,7 @@ export function LangProvider({ children, forced }: LangProviderProps) {
   // Switching language is a navigation, not a state change: that is what gives
   // each language a real URL for search engines to index.
   const toggle = useCallback(() => {
-    const next: Lang = lang === 'en' ? 'es' : 'en'
+    const next: Lang = lang === 'es' ? 'en' : 'es'
     track('language_switch', { to: next })
     if (typeof window !== 'undefined') {
       window.location.assign(pathForLang(next) + window.location.hash)

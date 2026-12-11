@@ -4,21 +4,20 @@ import { LangProvider, pathForLang } from './i18n'
 import { COPY, type Lang } from './copy'
 import { SITE_URL, EMAIL, SOCIALS, WHATSAPP } from './site'
 
-const LANGS: Lang[] = ['en', 'es']
+const LANGS: Lang[] = ['es', 'en']
 
 /** Everything that belongs in <head> and depends on the language. */
 function head(lang: Lang) {
   const copy = COPY[lang]
   const url = `${SITE_URL}${pathForLang(lang)}`
-  const image = `${SITE_URL}/hero-day.jpg`
+  const image = `${SITE_URL}/og.png`
 
   const alternates = LANGS.map(
     (code) =>
       `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${pathForLang(code)}" />`,
   ).join('\n    ')
 
-  // Tells search engines this is one business serving clients anywhere, which
-  // is the whole point of shipping it in two languages.
+  // Tells search engines what Zima is, where it works and what it sells.
   const org: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -29,10 +28,10 @@ function head(lang: Lang) {
     logo: `${SITE_URL}/favicon.svg`,
     image,
     description: copy.meta.description,
-    areaServed: 'Worldwide',
-    availableLanguage: ['en', 'es'],
+    areaServed: ['Ecuador', 'Asia'],
+    availableLanguage: ['es', 'en'],
     ...(SOCIALS.length > 0 ? { sameAs: SOCIALS.map((s) => s.href) } : {}),
-    serviceType: copy.services.pillars.map((p) => p.title),
+    serviceType: copy.services.items.map((s) => s.title),
   }
 
   return `<title>${copy.meta.title}</title>
