@@ -180,6 +180,7 @@ p { text-wrap: pretty; }
 
 .chat-in { opacity: 0; transform: translateY(6px) scale(0.98); transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
 .chat-in.is-on { opacity: 1; transform: none; }
+@starting-style { .chat-in.is-on { opacity: 0; transform: translateY(6px) scale(0.98); } }
 .typing-dot { animation: typing 900ms ease-in-out infinite; }
 @keyframes typing { 0%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
 
@@ -196,8 +197,8 @@ p { text-wrap: pretty; }
 }
 .tile[data-in] .log-row { opacity: 1; transform: none; }
 
-.step-number { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22); }
-.step-number.is-on { color: #00ced1; -webkit-text-stroke-color: #00ced1; }
+.step-number { color: rgba(255, 255, 255, 0.09); }
+.step-number.is-on { color: #00ced1; }
 
 @media (prefers-reduced-motion: reduce) {
   .stack-pulse, .lang-thumb, .lang-line, .lang-es, .lang-en, .typing-dot, .caret, .badge-pop { animation: none; }

@@ -40,7 +40,7 @@ export default function Process() {
                 >
                   {step.number}
                 </span>
-                <h3 className="mt-auto pt-8 text-[1.4rem] font-bold tracking-[-0.015em]">{step.title}</h3>
+                <h3 className="pt-10 text-[1.4rem] font-bold tracking-[-0.015em]">{step.title}</h3>
                 <p className="mt-3 text-[0.96rem] leading-relaxed">{step.body}</p>
               </Tile>
             )
