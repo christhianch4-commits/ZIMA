@@ -66,6 +66,9 @@ const es = {
     cta: 'Cuéntanos tu proyecto',
     ctaWhatsapp: 'Escríbenos por WhatsApp',
     secondary: 'Ver proyectos',
+    sceneDay: 'Día',
+    sceneNight: 'Noche',
+    sceneLabel: 'Cambiar la escena entre día y noche',
   },
   industries: {
     heading: 'Lo que construimos depende de tu negocio.',
@@ -268,6 +271,9 @@ const en: Copy = {
     cta: 'Tell us about your project',
     ctaWhatsapp: 'Message us on WhatsApp',
     secondary: 'See our work',
+    sceneDay: 'Day',
+    sceneNight: 'Night',
+    sceneLabel: 'Switch the scene between day and night',
   },
   industries: {
     heading: 'What we build depends on your business.',
