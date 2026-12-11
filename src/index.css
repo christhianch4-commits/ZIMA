@@ -115,3 +115,93 @@ p { text-wrap: pretty; }
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+
+/* ---- Bento tiles ---- */
+.tile-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(0, 206, 209, 0.11), transparent 60%);
+  transition: opacity 300ms ease;
+}
+.tile { transition: border-color 300ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .tile-glow { opacity: 1; }
+  .tile:hover { border-color: rgba(0, 206, 209, 0.22); }
+  .mock-lift { transition: transform 500ms var(--ease-out); }
+  .tile:hover .mock-lift { transform: translateY(-6px); }
+  .group\/cta:hover .cta-arrow { transform: translateX(3px); }
+}
+.cta-arrow { transition: transform 200ms var(--ease-out); }
+
+/* Illustrations only move once their tile is on screen. */
+.tile:not([data-in]) .stack-pulse,
+.tile:not([data-in]) .lang-thumb,
+.tile:not([data-in]) .lang-line,
+.tile:not([data-in]) .caret { animation-play-state: paused; }
+
+.stack-pulse { animation: stack-pulse 2.6s var(--ease-in-out) infinite; }
+@keyframes stack-pulse {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  45% { transform: translateY(7.5rem); opacity: 1; }
+  55% { transform: translateY(7.5rem); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.stack-layer {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i) * 90ms + 100ms);
+}
+.tile[data-in] .stack-layer { opacity: 1; transform: none; }
+
+.lang-thumb { animation: lang-thumb 5s var(--ease-in-out) infinite; }
+@keyframes lang-thumb {
+  0%, 42% { transform: translateX(0); }
+  50%, 92% { transform: translateX(100%); }
+  100% { transform: translateX(0); }
+}
+.lang-es { animation: lang-text-a 5s var(--ease-in-out) infinite; color: #1a1a1b; }
+.lang-en { animation: lang-text-b 5s var(--ease-in-out) infinite; color: rgba(255, 255, 255, 0.6); }
+.tile:not([data-in]) .lang-es, .tile:not([data-in]) .lang-en { animation-play-state: paused; }
+@keyframes lang-text-a { 0%, 42% { color: #1a1a1b; } 50%, 92% { color: rgba(255,255,255,0.6); } 100% { color: #1a1a1b; } }
+@keyframes lang-text-b { 0%, 42% { color: rgba(255,255,255,0.6); } 50%, 92% { color: #1a1a1b; } 100% { color: rgba(255,255,255,0.6); } }
+.lang-line { transform-origin: left; animation: lang-line 5s var(--ease-in-out) infinite; }
+@keyframes lang-line {
+  0%, 44% { transform: scaleX(1); opacity: 1; }
+  47% { transform: scaleX(0.6); opacity: 0.2; }
+  52%, 94% { transform: scaleX(0.92); opacity: 1; }
+  97% { transform: scaleX(0.6); opacity: 0.2; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+.chat-in { opacity: 0; transform: translateY(6px) scale(0.98); transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+.chat-in.is-on { opacity: 1; transform: none; }
+.typing-dot { animation: typing 900ms ease-in-out infinite; }
+@keyframes typing { 0%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+.badge-pop { animation: badge-pop 280ms var(--ease-out); }
+@keyframes badge-pop { from { transform: scale(0.6); } }
+
+.caret { animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.log-row {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+  transition-delay: calc(var(--i) * 380ms + 500ms);
+}
+.tile[data-in] .log-row { opacity: 1; transform: none; }
+
+.step-number { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22); }
+.step-number.is-on { color: #00ced1; -webkit-text-stroke-color: #00ced1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-pulse, .lang-thumb, .lang-line, .lang-es, .lang-en, .typing-dot, .caret, .badge-pop { animation: none; }
+  .stack-pulse { display: none; }
+  .stack-layer, .log-row, .chat-in { transition: opacity 200ms ease; transform: none; }
+  .mock-lift, .tile:hover .mock-lift { transform: none; }
+}

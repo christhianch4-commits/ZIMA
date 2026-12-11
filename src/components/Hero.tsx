@@ -70,7 +70,7 @@ export default function Hero() {
                   {WHATSAPP ? copy.hero.ctaWhatsapp : copy.hero.cta}
                 </a>
                 <a
-                  href="#proyectos"
+                  href="#ejemplos"
                   className="press inline-flex items-center gap-2 rounded-full border border-white/20 bg-carbon/30 px-6 py-4 text-[0.95rem] font-medium text-white backdrop-blur-sm hover:border-aqua/60"
                 >
                   {copy.hero.secondary}

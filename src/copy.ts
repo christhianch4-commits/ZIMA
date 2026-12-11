@@ -4,9 +4,9 @@
  * `useCopy()`.
  *
  * Only facts Zima has confirmed go here: the services it sells, the kinds of
- * business it builds for, the 65+ projects across Ecuador and Asia, and live
- * projects that carry Zima's credit in their footer. No invented clients,
- * prices or testimonials.
+ * business it builds for and the 65+ projects across Ecuador and Asia. The
+ * examples are illustrations, not client sites. No invented clients, prices
+ * or testimonials.
  */
 
 export type Lang = 'es' | 'en'
@@ -15,25 +15,19 @@ export type MockKind = 'restaurant' | 'business' | 'clinic' | 'store'
 
 export interface Industry {
   id: string
+  kind: string
   title: string
   body: string
   points: string[]
   mock: MockKind
 }
 
+export type ServiceId = 'web' | 'apps' | 'ai' | 'store' | 'social'
+
 export interface Service {
+  id: ServiceId
   title: string
   body: string
-}
-
-export interface Project {
-  name: string
-  host: string
-  url: string
-  image: string
-  kind: string
-  body: string
-  features: string[]
 }
 
 export interface Step {
@@ -54,9 +48,8 @@ const es = {
       'Desarrollamos páginas web, aplicaciones web, herramientas con IA y tiendas online para restaurantes, pymes, consultorios y comercios. Más de 65 proyectos entre Ecuador y Asia.',
   },
   nav: [
-    { label: 'Para quién', href: '#para-quien' },
+    { label: 'Ejemplos', href: '#ejemplos' },
     { label: 'Servicios', href: '#servicios' },
-    { label: 'Proyectos', href: '#proyectos' },
     { label: 'Proceso', href: '#proceso' },
   ],
   navCta: 'Cotizar proyecto',
@@ -65,17 +58,19 @@ const es = {
     body: 'Desarrollamos con IA páginas web, aplicaciones y sistemas a la medida para restaurantes, pymes, consultorios y tiendas online. Más de 65 proyectos entregados entre Ecuador y Asia.',
     cta: 'Cuéntanos tu proyecto',
     ctaWhatsapp: 'Escríbenos por WhatsApp',
-    secondary: 'Ver proyectos',
+    secondary: 'Ver ejemplos',
     sceneDay: 'Día',
     sceneNight: 'Noche',
     sceneLabel: 'Cambiar la escena entre día y noche',
   },
   industries: {
-    heading: 'Lo que construimos depende de tu negocio.',
-    body: 'Cada rubro necesita otra cosa de su web. Esto es lo que hacemos para cada uno.',
+    heading: 'Ejemplos de lo que construimos.',
+    body: 'Cada negocio necesita otra cosa de su web. Estas muestras enseñan lo que hacemos para cada uno.',
+    note: 'Muestras ilustrativas, sin datos de clientes.',
     items: [
       {
         id: 'restaurantes',
+        kind: 'Web para restaurante',
         title: 'Restaurantes',
         body: 'Tu carta, tus reservas y tus pedidos en una web que se ve bien en el celular de quien ya tiene hambre.',
         points: [
@@ -87,6 +82,7 @@ const es = {
       },
       {
         id: 'pymes',
+        kind: 'Web para pymes',
         title: 'Pymes y empresas de servicios',
         body: 'Una web que explica lo que haces en segundos y convierte visitas en mensajes y cotizaciones.',
         points: [
@@ -98,6 +94,7 @@ const es = {
       },
       {
         id: 'salud',
+        kind: 'App para clínicas',
         title: 'Clínicas y médicos',
         body: 'Herramientas y aplicaciones para tu consulta, pensadas para tu equipo y para tus pacientes.',
         points: ['Agenda de citas en línea', 'Gestión de pacientes y turnos', 'Recordatorios automáticos'],
@@ -105,6 +102,7 @@ const es = {
       },
       {
         id: 'tiendas',
+        kind: 'Tienda online',
         title: 'Tiendas online, dropshipping y retail',
         body: 'Tiendas hechas para vender: catálogo, carrito, pagos y envíos, con la base lista para crecer.',
         points: [
@@ -123,66 +121,44 @@ const es = {
     store: { search: 'Buscar productos', filters: ['Todo', 'Nuevo', 'Ofertas'], add: 'Añadir', cart: 'Carrito' },
   },
   services: {
+    countValue: '65+',
+    countLabel: 'proyectos entregados entre Ecuador y Asia.',
+    stack: ['Pantalla', 'API', 'Base de datos'],
+    chatQuestion: '¿Qué horarios tienen esta semana?',
+    published: 'Publicado',
+    cta: {
+      title: '¿Lo tuyo no está en la lista?',
+      body: 'Cuéntanos qué necesitas y te decimos cómo lo construiríamos.',
+    },
     heading: 'Qué desarrollamos',
     body: 'Usamos IA en cada etapa del desarrollo. Eso nos deja entregar más rápido sin bajar la calidad del código.',
     items: [
       {
+        id: 'web',
         title: 'Páginas web',
         body: 'Rápidas, en uno o varios idiomas, y hechas para que quien entra te escriba.',
       },
       {
+        id: 'apps',
         title: 'Aplicaciones web y sistemas fullstack',
         body: 'Paneles, reservas, inventarios o lo que tu operación necesite, de la base de datos a la pantalla.',
       },
       {
+        id: 'ai',
         title: 'Herramientas con IA',
         body: 'Asistentes y automatizaciones que se encargan del trabajo repetitivo de tu equipo.',
       },
       {
+        id: 'store',
         title: 'Tiendas online y dropshipping',
         body: 'Catálogo, carrito, pagos y envíos, listos para vender desde el primer día.',
       },
       {
+        id: 'social',
         title: 'Automatización de redes sociales',
         body: 'Flujos en Python que publican y organizan tu contenido para que tus redes no se detengan.',
       },
     ] as Service[],
-  },
-  work: {
-    heading: 'Proyectos en línea, con nuestra firma al final.',
-    body: 'Dos de los más de 65 desarrollos que hemos entregado. Entra a cada uno y baja hasta el pie de página: ahí dice quién lo hizo.',
-    visit: 'Ver el sitio',
-    newTab: '(se abre en otra pestaña)',
-    items: [
-      {
-        name: 'Python Vault',
-        host: 'pythonvault.store',
-        url: 'https://pythonvault.store',
-        image: '/work/pythonvault.webp',
-        kind: 'Tienda online',
-        body: 'Tienda de accesorios para juegos de cartas: sleeves, cajas y carpetas.',
-        features: [
-          'En español y en inglés',
-          'Cuenta de cliente y carrito',
-          'Precio mayorista automático desde 12 sleeves',
-          'Pagos en línea con PayPhone',
-        ],
-      },
-      {
-        name: 'Nakama Shop',
-        host: 'nakama-shop.com',
-        url: 'https://nakama-shop.com',
-        image: '/work/nakama.webp',
-        kind: 'Tienda online',
-        body: 'Tienda de cartas Pokémon en Quito, con envíos a todo Ecuador.',
-        features: [
-          'Búsqueda y filtros por idioma, expansión y precio',
-          'Lista de deseos y programa de recompensas',
-          'En español y en inglés',
-          'Atención directa por WhatsApp',
-        ],
-      },
-    ] as Project[],
   },
   process: {
     heading: 'Cómo trabajamos',
@@ -259,9 +235,8 @@ const en: Copy = {
       'We build websites, web apps, AI tools and online stores for restaurants, small businesses, clinics and retailers. More than 65 projects across Ecuador and Asia.',
   },
   nav: [
-    { label: 'Who it’s for', href: '#para-quien' },
+    { label: 'Examples', href: '#ejemplos' },
     { label: 'Services', href: '#servicios' },
-    { label: 'Work', href: '#proyectos' },
     { label: 'Process', href: '#proceso' },
   ],
   navCta: 'Get a quote',
@@ -270,17 +245,19 @@ const en: Copy = {
     body: 'We use AI to build websites, apps and custom systems for restaurants, small businesses, clinics and online stores. More than 65 projects delivered across Ecuador and Asia.',
     cta: 'Tell us about your project',
     ctaWhatsapp: 'Message us on WhatsApp',
-    secondary: 'See our work',
+    secondary: 'See examples',
     sceneDay: 'Day',
     sceneNight: 'Night',
     sceneLabel: 'Switch the scene between day and night',
   },
   industries: {
-    heading: 'What we build depends on your business.',
-    body: 'Every kind of business needs something different from its site. Here is what we build for each.',
+    heading: 'Examples of what we build.',
+    body: 'Every business needs something different from its website. These samples show what we build for each one.',
+    note: 'Illustrative samples, no client data.',
     items: [
       {
         id: 'restaurantes',
+        kind: 'Restaurant website',
         title: 'Restaurants',
         body: 'Your menu, bookings and orders on a site that looks right on the phone of someone who is already hungry.',
         points: [
@@ -292,6 +269,7 @@ const en: Copy = {
       },
       {
         id: 'pymes',
+        kind: 'Small business website',
         title: 'Small businesses and service companies',
         body: 'A site that explains what you do in seconds and turns visits into messages and quote requests.',
         points: [
@@ -303,6 +281,7 @@ const en: Copy = {
       },
       {
         id: 'salud',
+        kind: 'Clinic app',
         title: 'Clinics and doctors',
         body: 'Tools and apps for your practice, designed for your staff and for your patients.',
         points: ['Online appointment booking', 'Patient and shift management', 'Automatic reminders'],
@@ -310,6 +289,7 @@ const en: Copy = {
       },
       {
         id: 'tiendas',
+        kind: 'Online store',
         title: 'Online stores, dropshipping and retail',
         body: 'Stores built to sell: catalog, cart, payments and shipping, with the foundations to grow.',
         points: [
@@ -328,58 +308,36 @@ const en: Copy = {
     store: { search: 'Search products', filters: ['All', 'New', 'Deals'], add: 'Add', cart: 'Cart' },
   },
   services: {
+    countValue: '65+',
+    countLabel: 'projects delivered across Ecuador and Asia.',
+    stack: ['Screen', 'API', 'Database'],
+    chatQuestion: 'What times are you open this week?',
+    published: 'Published',
+    cta: {
+      title: 'Don’t see what you need?',
+      body: 'Tell us what you need and we’ll tell you how we would build it.',
+    },
     heading: 'What we build',
     body: 'We use AI at every stage of development. It lets us deliver faster without lowering the quality of the code.',
     items: [
-      { title: 'Websites', body: 'Fast, in one language or several, and made so visitors get in touch.' },
+      { id: 'web',
+        title: 'Websites', body: 'Fast, in one language or several, and made so visitors get in touch.' },
       {
+        id: 'apps',
         title: 'Web apps and full-stack systems',
         body: 'Dashboards, bookings, inventory or whatever your operation needs, from the database to the screen.',
       },
-      { title: 'AI tools', body: 'Assistants and automations that take repetitive work off your team.' },
+      { id: 'ai',
+        title: 'AI tools', body: 'Assistants and automations that take repetitive work off your team.' },
       {
+        id: 'store',
         title: 'Online stores and dropshipping',
         body: 'Catalog, cart, payments and shipping, ready to sell from day one.',
       },
       {
+        id: 'social',
         title: 'Social media automation',
         body: 'Python workflows that publish and organise your content so your channels never stall.',
-      },
-    ],
-  },
-  work: {
-    heading: 'Live projects, with our credit at the bottom.',
-    body: 'Two of the more than 65 projects we have delivered. Open either one and scroll to the footer: it says who built it.',
-    visit: 'Visit the site',
-    newTab: '(opens in a new tab)',
-    items: [
-      {
-        name: 'Python Vault',
-        host: 'pythonvault.store',
-        url: 'https://pythonvault.store',
-        image: '/work/pythonvault.webp',
-        kind: 'Online store',
-        body: 'A store for trading card game accessories: sleeves, deck boxes and binders.',
-        features: [
-          'In Spanish and English',
-          'Customer accounts and cart',
-          'Automatic wholesale pricing from 12 sleeves',
-          'Online payments with PayPhone',
-        ],
-      },
-      {
-        name: 'Nakama Shop',
-        host: 'nakama-shop.com',
-        url: 'https://nakama-shop.com',
-        image: '/work/nakama.webp',
-        kind: 'Online store',
-        body: 'A Pokémon card store in Quito, shipping across Ecuador.',
-        features: [
-          'Search and filters by language, set and price',
-          'Wishlist and rewards program',
-          'In Spanish and English',
-          'Direct help on WhatsApp',
-        ],
       },
     ],
   },

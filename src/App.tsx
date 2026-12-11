@@ -3,7 +3,6 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Industries from './components/Industries'
 import Services from './components/Services'
-import Work from './components/Work'
 import Process from './components/Process'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -34,7 +33,6 @@ export default function App() {
         <Hero />
         <Industries />
         <Services />
-        <Work />
         <Process />
         <Contact />
       </main>
