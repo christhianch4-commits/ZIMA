@@ -3,13 +3,13 @@ import { motion, useInView } from 'framer-motion'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import GrowthPanel from './GrowthPanel'
 import { useCopy } from '../i18n'
-import { EMAIL, FORM_ENDPOINT } from '../site'
+import { EMAIL, FORM_ENDPOINT, WHATSAPP, whatsappHref } from '../site'
 import { track } from '../analytics'
 import type { Scene } from '../useScene'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error'
 
 const FIELD =
   'w-full rounded-lg border border-primary/15 bg-black/40 px-4 py-3 text-xs text-[#E1E0CC] outline-none transition-colors duration-300 placeholder:text-gray-600 focus:border-primary/50 sm:text-sm'
@@ -29,15 +29,32 @@ export default function Contact({ scene }: { scene: Scene }) {
     track('contact_submit', { company: data.company ? 'yes' : 'no' })
     setStatus('sending')
 
-    // With no endpoint configured the form still has to work, so it hands the
-    // message to the visitor's mail client already filled in.
+    // With no endpoint configured the form still has to deliver the lead.
+    // WhatsApp first: it is where clients in Ecuador answer fastest, and the
+    // message arrives already written. Mail is the fallback.
     if (!FORM_ENDPOINT) {
-      const subject = encodeURIComponent(`${data.company || data.name} — zima.agency`)
-      const body = encodeURIComponent(
-        `${data.message}\n\n—\n${data.name}\n${data.email}\n${data.company}`,
-      )
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
-      setStatus('sent')
+      const lines = [
+        data.message,
+        '',
+        `${data.name}${data.company ? ` · ${data.company}` : ''}`,
+        data.email,
+      ].join('\n')
+
+      if (WHATSAPP) {
+        track('whatsapp_click', { place: 'form' })
+        window.open(whatsappHref(lines), '_blank', 'noopener')
+        setStatus('whatsapp')
+        return
+      }
+
+      if (EMAIL) {
+        const subject = encodeURIComponent(`${data.company || data.name} · Zima`)
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(lines)}`
+        setStatus('sent')
+        return
+      }
+
+      setStatus('error')
       return
     }
 
@@ -159,12 +176,24 @@ export default function Contact({ scene }: { scene: Scene }) {
 
             <p aria-live="polite" className="min-h-[18px] text-xs text-gray-400">
               {status === 'sent' && copy.contact.sent}
-              {status === 'error' && (
+              {status === 'whatsapp' && copy.contact.openedWhatsApp}
+              {status === 'error' && (EMAIL || WHATSAPP) && (
                 <>
                   {copy.contact.failed}{' '}
-                  <a href={`mailto:${EMAIL}`} className="text-primary underline">
-                    {EMAIL}
-                  </a>
+                  {EMAIL ? (
+                    <a href={`mailto:${EMAIL}`} className="text-primary underline">
+                      {EMAIL}
+                    </a>
+                  ) : (
+                    <a
+                      href={whatsappHref(copy.contact.whatsappIntro)}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-primary underline"
+                    >
+                      WhatsApp
+                    </a>
+                  )}
                 </>
               )}
             </p>

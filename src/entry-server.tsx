@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server'
 import App from './App'
 import { LangProvider, pathForLang } from './i18n'
 import { COPY, type Lang } from './copy'
-import { SITE_URL, EMAIL, SOCIALS } from './site'
+import { SITE_URL, EMAIL, SOCIALS, WHATSAPP } from './site'
 
 const LANGS: Lang[] = ['en', 'es']
 
@@ -19,18 +19,19 @@ function head(lang: Lang) {
 
   // Tells search engines this is one business serving clients anywhere, which
   // is the whole point of shipping it in two languages.
-  const org = {
+  const org: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: 'Zima',
     url: SITE_URL,
-    email: EMAIL,
+    ...(EMAIL ? { email: EMAIL } : {}),
+    ...(WHATSAPP ? { telephone: `+${WHATSAPP}` } : {}),
     logo: `${SITE_URL}/favicon.svg`,
     image,
     description: copy.meta.description,
     areaServed: 'Worldwide',
     availableLanguage: ['en', 'es'],
-    sameAs: SOCIALS.map((s) => s.href),
+    ...(SOCIALS.length > 0 ? { sameAs: SOCIALS.map((s) => s.href) } : {}),
     serviceType: copy.services.pillars.map((p) => p.title),
   }
 

@@ -5,6 +5,7 @@ import Process from './components/Process'
 import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 import { useScene } from './useScene'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
       <Services />
       <Contact scene={scene} />
       <Footer />
+      <WhatsAppButton />
     </main>
   )
 }

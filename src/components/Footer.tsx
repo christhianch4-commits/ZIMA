@@ -1,5 +1,5 @@
 import { useCopy } from '../i18n'
-import { EMAIL, SOCIALS } from '../site'
+import { EMAIL, SOCIALS, WHATSAPP, whatsappHref } from '../site'
 import { track } from '../analytics'
 
 export default function Footer() {
@@ -43,13 +43,29 @@ export default function Footer() {
           <p className="mb-4 text-[10px] text-primary sm:text-xs">
             {copy.footer.reachTitle}
           </p>
-          <a
-            href={`mailto:${EMAIL}`}
-            onClick={() => track('email_click', { place: 'footer' })}
-            className="text-xs text-gray-400 transition-colors duration-300 hover:text-primary sm:text-sm"
-          >
-            {EMAIL}
-          </a>
+          <div className="flex flex-col items-start gap-2.5">
+            {WHATSAPP && (
+              <a
+                href={whatsappHref(copy.contact.whatsappIntro)}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={() => track('whatsapp_click', { place: 'footer' })}
+                className="text-xs text-gray-400 transition-colors duration-300 hover:text-primary sm:text-sm"
+              >
+                {copy.footer.whatsapp}
+              </a>
+            )}
+            {EMAIL && (
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={() => track('email_click', { place: 'footer' })}
+                className="text-xs text-gray-400 transition-colors duration-300 hover:text-primary sm:text-sm"
+              >
+                {EMAIL}
+              </a>
+            )}
+          </div>
+          {SOCIALS.length > 0 && (
           <ul className="mt-4 flex gap-5">
             {SOCIALS.map((social) => (
               <li key={social.label}>
@@ -65,6 +81,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          )}
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import SceneToggle from './SceneToggle'
 import LangToggle from './LangToggle'
 import { useCopy } from '../i18n'
 import { track } from '../analytics'
+import { WHATSAPP, whatsappHref } from '../site'
 import type { Scene } from '../useScene'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -94,6 +95,21 @@ export default function Hero({ scene, onToggleScene }: HeroProps) {
                   <ArrowRight className="h-4 w-4" style={{ color: '#E1E0CC' }} />
                 </span>
               </motion.a>
+
+              {WHATSAPP && (
+                <motion.a
+                  href={whatsappHref(copy.contact.whatsappIntro)}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  onClick={() => track('whatsapp_click', { place: 'hero' })}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
+                  className="-mt-2 text-xs text-primary/70 underline decoration-primary/30 underline-offset-4 transition-colors duration-300 hover:text-primary sm:text-sm"
+                >
+                  {copy.hero.whatsapp}
+                </motion.a>
+              )}
             </div>
           </div>
         </div>

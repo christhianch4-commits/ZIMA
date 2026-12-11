@@ -40,6 +40,7 @@ const en = {
     paragraph:
       'Zima is a growth partner for companies that refuse to blend in. We build the sites, apps and dashboards, run the marketing that sells, and wire AI into how your team already works.',
     cta: 'Book a call',
+    whatsapp: 'Message us on WhatsApp',
   },
   about: {
     label: 'Growth partner',
@@ -144,12 +145,15 @@ const en = {
     sending: 'Sending',
     sent: 'Thanks. We reply within one business day.',
     failed: 'That did not go through. Write to us directly at',
+    openedWhatsApp: 'Your message is ready in WhatsApp. Just press send.',
+    whatsappIntro: 'Hi Zima, I would like to talk about my business.',
   },
   footer: {
     tagline: 'A growth partner for companies that refuse to blend in.',
     siteTitle: 'Site',
     reachTitle: 'Reach us',
     rights: 'All rights reserved.',
+    whatsapp: 'WhatsApp',
   },
 }
 
@@ -173,6 +177,7 @@ const es: typeof en = {
     paragraph:
       'Zima es un growth partner para empresas que se niegan a pasar desapercibidas. Construimos los sitios, las apps y los dashboards, movemos el marketing que vende, y conectamos la IA a como tu equipo ya trabaja.',
     cta: 'Agenda una llamada',
+    whatsapp: 'Escríbenos por WhatsApp',
   },
   about: {
     label: 'Growth partner',
@@ -277,12 +282,15 @@ const es: typeof en = {
     sending: 'Enviando',
     sent: 'Gracias. Respondemos en un día hábil.',
     failed: 'No se pudo enviar. Escríbenos directo a',
+    openedWhatsApp: 'Tu mensaje quedó listo en WhatsApp. Solo presiona enviar.',
+    whatsappIntro: 'Hola Zima, quiero hablar sobre mi negocio.',
   },
   footer: {
     tagline: 'Un growth partner para empresas que se niegan a pasar desapercibidas.',
     siteTitle: 'Sitio',
     reachTitle: 'Escríbenos',
     rights: 'Todos los derechos reservados.',
+    whatsapp: 'WhatsApp',
   },
 }
 
