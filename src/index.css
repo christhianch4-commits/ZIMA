@@ -7,6 +7,56 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* ---- Themes. Day is light, night is the brand's carbon and cyan. Values are
+   bare RGB channels so Tailwind can add its own opacity. ---- */
+:root,
+[data-scene='day'] {
+  color-scheme: light;
+  --bg: 243 246 246;
+  --surface: 255 255 255;
+  --raised: 232 238 238;
+  --muted: 84 94 96;
+  --fg: 26 26 27;
+  --tide: 0 122 126;
+  --frame: 255 255 255;
+  --dots: 236 242 242;
+  --frame-shadow: 0 30px 70px -34px rgba(16, 52, 54, 0.35);
+  --tile-shadow: 0 1px 2px rgba(26, 26, 27, 0.04), 0 18px 40px -28px rgba(16, 52, 54, 0.22);
+  --t0: #cfe9ea; --t1: #ead9c6; --t2: #d3d9ea; --t3: #ecd3da; --t4: #d2e5d6; --t5: #dcdae9;
+}
+
+/* Night, and any block that sits on a dark image whatever the theme. */
+[data-scene='night'],
+.theme-dark {
+  color-scheme: dark;
+  --bg: 26 26 27;
+  --surface: 34 34 36;
+  --raised: 42 42 45;
+  --muted: 160 160 160;
+  --fg: 255 255 255;
+  --tide: 0 206 209;
+  --frame: 20 20 21;
+  --dots: 31 31 33;
+  --frame-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  --tile-shadow: none;
+  --t0: #2b3a3c; --t1: #33302c; --t2: #2c2f38; --t3: #3a2f33; --t4: #2e3530; --t5: #30303a;
+}
+/* Text inherits a colour already worked out by the body, so a dark block has
+   to set its own. */
+.theme-dark { color: rgb(var(--muted)); }
+
+/* The page colours cross-fade when the switch is pressed. Only while the
+   switch is animating, so hover and scroll states never pay for it. */
+html.scene-swap body,
+html.scene-swap body :not(.no-swap, .no-swap *) {
+  transition: background-color 500ms ease, border-color 500ms ease, color 500ms ease, fill 500ms ease,
+    stroke 500ms ease, box-shadow 500ms ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.scene-swap body,
+  html.scene-swap body :not(.no-swap, .no-swap *) { transition: none !important; }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
@@ -112,7 +162,7 @@ p { text-wrap: pretty; }
 
 /* Fine dot grid used behind the sticky browser frame. */
 .dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--fg) / 0.09) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -126,7 +176,8 @@ p { text-wrap: pretty; }
   background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(0, 206, 209, 0.11), transparent 60%);
   transition: opacity 300ms ease;
 }
-.tile { transition: border-color 300ms ease; }
+.tile { transition: border-color 300ms ease; box-shadow: var(--tile-shadow); }
+.frame-shadow { box-shadow: var(--frame-shadow); }
 @media (hover: hover) and (pointer: fine) {
   .tile:hover .tile-glow { opacity: 1; }
   .tile:hover { border-color: rgba(0, 206, 209, 0.22); }
@@ -165,10 +216,10 @@ p { text-wrap: pretty; }
   100% { transform: translateX(0); }
 }
 .lang-es { animation: lang-text-a 5s var(--ease-in-out) infinite; color: #1a1a1b; }
-.lang-en { animation: lang-text-b 5s var(--ease-in-out) infinite; color: rgba(255, 255, 255, 0.6); }
+.lang-en { animation: lang-text-b 5s var(--ease-in-out) infinite; color: rgb(var(--fg) / 0.6); }
 .tile:not([data-in]) .lang-es, .tile:not([data-in]) .lang-en { animation-play-state: paused; }
-@keyframes lang-text-a { 0%, 42% { color: #1a1a1b; } 50%, 92% { color: rgba(255,255,255,0.6); } 100% { color: #1a1a1b; } }
-@keyframes lang-text-b { 0%, 42% { color: rgba(255,255,255,0.6); } 50%, 92% { color: #1a1a1b; } 100% { color: rgba(255,255,255,0.6); } }
+@keyframes lang-text-a { 0%, 42% { color: #1a1a1b; } 50%, 92% { color: rgb(var(--fg) / 0.6); } 100% { color: #1a1a1b; } }
+@keyframes lang-text-b { 0%, 42% { color: rgb(var(--fg) / 0.6); } 50%, 92% { color: #1a1a1b; } 100% { color: rgb(var(--fg) / 0.6); } }
 .lang-line { transform-origin: left; animation: lang-line 5s var(--ease-in-out) infinite; }
 @keyframes lang-line {
   0%, 44% { transform: scaleX(1); opacity: 1; }
@@ -197,12 +248,68 @@ p { text-wrap: pretty; }
 }
 .tile[data-in] .log-row { opacity: 1; transform: none; }
 
-.step-number { color: rgba(255, 255, 255, 0.09); }
-.step-number.is-on { color: #00ced1; }
+.step-number { color: rgb(var(--fg) / 0.09); }
+.step-number.is-on { color: rgb(var(--tide)); }
 
 @media (prefers-reduced-motion: reduce) {
   .stack-pulse, .lang-thumb, .lang-line, .lang-es, .lang-en, .typing-dot, .caret, .badge-pop { animation: none; }
   .stack-pulse { display: none; }
   .stack-layer, .log-row, .chat-in { transition: opacity 200ms ease; transform: none; }
   .mock-lift, .tile:hover .mock-lift { transform: none; }
+}
+
+/* ---- The "web for your business" story: the site, the tap, the message. ---- */
+.seq {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease-out), transform 650ms var(--ease-out);
+  transition-delay: var(--t, 0ms);
+}
+.seq-up { transform: translateY(40px); }
+.seq-pop { transform: translateY(8px) scale(0.94); }
+.tile[data-in] .seq { opacity: 1; transform: none; }
+
+/* A finger-tap ring on the sample's quote button, twice, then still. */
+.tap-target::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 2px solid #00ced1;
+  opacity: 0;
+  animation: tap 900ms var(--ease-out) 900ms 2;
+}
+.tile:not([data-in]) .tap-target::after { animation-play-state: paused; }
+@keyframes tap {
+  0% { opacity: 0.9; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* Typing dots that give way to the reply. */
+.typing-life { opacity: 0; animation: typing-life 750ms ease 2.35s both; }
+.tile:not([data-in]) .typing-life { animation-play-state: paused; }
+@keyframes typing-life {
+  0% { opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The kinds of business, drifting past. */
+.marquee { animation: marquee 48s linear infinite; }
+.tile:not([data-in]) .marquee { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-wrap {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seq, .seq-up, .seq-pop { transform: none; transition: opacity 250ms ease; }
+  .tap-target::after { animation: none; }
+  .typing-life { animation: none; }
+  .marquee { animation: none; }
+  .marquee-wrap { overflow-x: auto; }
 }

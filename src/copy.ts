@@ -11,7 +11,7 @@
 
 export type Lang = 'es' | 'en'
 
-export type MockKind = 'restaurant' | 'business' | 'clinic' | 'store'
+export type MockKind = 'business' | 'clinic' | 'store'
 
 export interface Industry {
   id: string
@@ -20,6 +20,13 @@ export interface Industry {
   body: string
   points: string[]
   mock: MockKind
+  /** The moment the sample is built for, shown as a notification on it. */
+  win: string
+}
+
+export interface JourneyStep {
+  title: string
+  body: string
 }
 
 export type ServiceId = 'web' | 'apps' | 'ai' | 'store' | 'social'
@@ -64,58 +71,71 @@ const es = {
     sceneLabel: 'Cambiar la escena entre día y noche',
   },
   industries: {
-    heading: 'Ejemplos de lo que construimos.',
-    body: 'Cada negocio necesita otra cosa de su web. Estas muestras enseñan lo que hacemos para cada uno.',
+    heading: 'Lo que construimos para traerte clientes.',
+    body: 'Cada pieza tiene la misma meta: que más gente llegue a tu negocio y te contacte. Estas muestras enseñan cómo.',
     note: 'Muestras ilustrativas, sin datos de clientes.',
+    feature: {
+      kind: 'Web para tu negocio',
+      title: 'Una web hecha para que te escriban.',
+      body: 'Restaurante, consultorio, taller, estudio o empresa de servicios. La diseñamos alrededor de una sola meta: que quien entra te contacte.',
+      steps: [
+        { title: 'Te encuentran', body: 'Lista para Google y para compartir en tus redes.' },
+        { title: 'Te entienden', body: 'Qué haces y por qué elegirte, claro desde la primera pantalla.' },
+        { title: 'Te escriben', body: 'Un toque y llegan a tu WhatsApp con el mensaje ya escrito.' },
+      ] as JourneyStep[],
+      cta: 'Quiero una web así',
+      ctaMessage: 'Hola Zima, quiero una web para mi negocio.',
+      callLabel: 'o escríbenos al',
+      forLabel: 'Sirve para',
+      businesses: [
+        'Restaurantes y cafeterías',
+        'Consultorios',
+        'Talleres',
+        'Estudios jurídicos',
+        'Inmobiliarias',
+        'Hoteles y hostales',
+        'Gimnasios',
+        'Salones de belleza',
+        'Constructoras',
+        'Academias',
+        'Ferreterías',
+        'Agencias de viajes',
+      ],
+      address: 'tunegocio.com',
+      notice: { title: 'Nuevo mensaje', body: 'Llegó desde tu web' },
+      chat: {
+        name: 'Cliente nuevo',
+        status: 'en línea',
+        incoming: 'Hola, vi su web. ¿Me pueden dar una cotización?',
+        reply: '¡Claro! Cuéntame qué necesitas y te la envío hoy.',
+      },
+    },
     items: [
-      {
-        id: 'restaurantes',
-        kind: 'Web para restaurante',
-        title: 'Restaurantes',
-        body: 'Tu carta, tus reservas y tus pedidos en una web que se ve bien en el celular de quien ya tiene hambre.',
-        points: [
-          'Carta digital que actualizas tú mismo',
-          'Reservas y pedidos directo a tu WhatsApp',
-          'Fotos, horarios y ubicación que convencen',
-        ],
-        mock: 'restaurant',
-      },
-      {
-        id: 'pymes',
-        kind: 'Web para pymes',
-        title: 'Pymes y empresas de servicios',
-        body: 'Una web que explica lo que haces en segundos y convierte visitas en mensajes y cotizaciones.',
-        points: [
-          'Páginas de servicios claras y rápidas',
-          'Formularios que llegan a tu WhatsApp o correo',
-          'Lista para aparecer en Google',
-        ],
-        mock: 'business',
-      },
       {
         id: 'salud',
         kind: 'App para clínicas',
         title: 'Clínicas y médicos',
-        body: 'Herramientas y aplicaciones para tu consulta, pensadas para tu equipo y para tus pacientes.',
+        body: 'Tus pacientes agendan solos a cualquier hora, y tu equipo deja de pasar el día al teléfono.',
         points: ['Agenda de citas en línea', 'Gestión de pacientes y turnos', 'Recordatorios automáticos'],
         mock: 'clinic',
+        win: 'Cita agendada',
       },
       {
         id: 'tiendas',
         kind: 'Tienda online',
         title: 'Tiendas online, dropshipping y retail',
-        body: 'Tiendas hechas para vender: catálogo, carrito, pagos y envíos, con la base lista para crecer.',
+        body: 'Una tienda que vende también mientras duermes: catálogo, carrito, pagos y envíos, con la base lista para crecer.',
         points: [
           'Catálogo con búsqueda y filtros',
           'Pagos en línea y cuenta de cliente',
           'Panel para tus pedidos e inventario',
         ],
         mock: 'store',
+        win: 'Nuevo pedido',
       },
     ] as Industry[],
   },
   mocks: {
-    restaurant: { tabs: ['Entradas', 'Fuertes', 'Bebidas'], reserve: 'Reservar mesa', order: 'Pedir' },
     business: { quote: 'Solicitar cotización', services: 'Servicios', send: 'Enviar' },
     clinic: { title: 'Agenda', days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'], book: 'Agendar cita' },
     store: { search: 'Buscar productos', filters: ['Todo', 'Nuevo', 'Ofertas'], add: 'Añadir', cart: 'Carrito' },
@@ -201,7 +221,7 @@ const es = {
       'Otro',
     ],
     message: '¿Qué necesitas?',
-    messageHint: 'Por ejemplo: una web para mi restaurante con reservas por WhatsApp',
+    messageHint: 'Por ejemplo: una web para mi negocio con pedidos por WhatsApp',
     email: 'Tu correo',
     emailOptional: 'Tu correo (opcional)',
     send: 'Enviar mensaje',
@@ -251,58 +271,71 @@ const en: Copy = {
     sceneLabel: 'Switch the scene between day and night',
   },
   industries: {
-    heading: 'Examples of what we build.',
-    body: 'Every business needs something different from its website. These samples show what we build for each one.',
+    heading: 'What we build to bring you customers.',
+    body: 'Every piece has the same goal: more people finding your business and getting in touch. These samples show how.',
     note: 'Illustrative samples, no client data.',
+    feature: {
+      kind: 'A website for your business',
+      title: 'A website built to make people write to you.',
+      body: 'Restaurant, practice, workshop, studio or service company. We design it around one goal: that whoever visits gets in touch.',
+      steps: [
+        { title: 'They find you', body: 'Ready for Google and for sharing on your social media.' },
+        { title: 'They get it', body: 'What you do and why choose you, clear from the first screen.' },
+        { title: 'They message you', body: 'One tap and they land in your WhatsApp with the message already written.' },
+      ],
+      cta: 'I want a site like this',
+      ctaMessage: 'Hi Zima, I would like a website for my business.',
+      callLabel: 'or message us at',
+      forLabel: 'Works for',
+      businesses: [
+        'Restaurants and cafés',
+        'Medical practices',
+        'Repair shops',
+        'Law firms',
+        'Real estate',
+        'Hotels and hostels',
+        'Gyms',
+        'Beauty salons',
+        'Construction',
+        'Academies',
+        'Hardware stores',
+        'Travel agencies',
+      ],
+      address: 'yourbusiness.com',
+      notice: { title: 'New message', body: 'Came in from your website' },
+      chat: {
+        name: 'New customer',
+        status: 'online',
+        incoming: 'Hi, I saw your website. Could you send me a quote?',
+        reply: 'Of course! Tell me what you need and I’ll send it today.',
+      },
+    },
     items: [
-      {
-        id: 'restaurantes',
-        kind: 'Restaurant website',
-        title: 'Restaurants',
-        body: 'Your menu, bookings and orders on a site that looks right on the phone of someone who is already hungry.',
-        points: [
-          'A digital menu you can update yourself',
-          'Bookings and orders straight to your WhatsApp',
-          'Photos, hours and directions that convince',
-        ],
-        mock: 'restaurant',
-      },
-      {
-        id: 'pymes',
-        kind: 'Small business website',
-        title: 'Small businesses and service companies',
-        body: 'A site that explains what you do in seconds and turns visits into messages and quote requests.',
-        points: [
-          'Clear, fast service pages',
-          'Forms that land in your WhatsApp or inbox',
-          'Ready to show up on Google',
-        ],
-        mock: 'business',
-      },
       {
         id: 'salud',
         kind: 'Clinic app',
         title: 'Clinics and doctors',
-        body: 'Tools and apps for your practice, designed for your staff and for your patients.',
+        body: 'Your patients book on their own at any hour, and your staff stops spending the day on the phone.',
         points: ['Online appointment booking', 'Patient and shift management', 'Automatic reminders'],
         mock: 'clinic',
+        win: 'Appointment booked',
       },
       {
         id: 'tiendas',
         kind: 'Online store',
         title: 'Online stores, dropshipping and retail',
-        body: 'Stores built to sell: catalog, cart, payments and shipping, with the foundations to grow.',
+        body: 'A store that keeps selling while you sleep: catalog, cart, payments and shipping, with the foundations to grow.',
         points: [
           'Catalog with search and filters',
           'Online payments and customer accounts',
           'A dashboard for your orders and stock',
         ],
         mock: 'store',
+        win: 'New order',
       },
     ],
   },
   mocks: {
-    restaurant: { tabs: ['Starters', 'Mains', 'Drinks'], reserve: 'Book a table', order: 'Order' },
     business: { quote: 'Request a quote', services: 'Services', send: 'Send' },
     clinic: { title: 'Schedule', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], book: 'Book appointment' },
     store: { search: 'Search products', filters: ['All', 'New', 'Deals'], add: 'Add', cart: 'Cart' },
@@ -382,7 +415,7 @@ const en: Copy = {
       'Other',
     ],
     message: 'What do you need?',
-    messageHint: 'For example: a site for my restaurant with bookings on WhatsApp',
+    messageHint: 'For example: a site for my business with orders on WhatsApp',
     email: 'Your email',
     emailOptional: 'Your email (optional)',
     send: 'Send message',

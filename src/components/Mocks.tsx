@@ -29,48 +29,6 @@ const Bar = ({ w, tone = 'bg-white/15', h = 'h-2' }: { w: string; tone?: string;
   <span className={`block rounded-full ${h} ${tone}`} style={{ width: w }} />
 )
 
-function Restaurant({ active }: { active: boolean }) {
-  const t = useCopy().mocks.restaurant
-  const { group, item } = useVariants()
-  return (
-    <motion.div variants={group} initial="hide" animate={active ? 'show' : 'hide'} className="flex h-full flex-col gap-3 p-4 sm:p-5">
-      <motion.div variants={item} className="flex items-center justify-between">
-        <Bar w="22%" tone="bg-white/70" h="h-2.5" />
-        <span className="rounded-full bg-aqua px-3 py-1.5 text-[10px] font-semibold text-carbon">{t.reserve}</span>
-      </motion.div>
-      <motion.div
-        variants={item}
-        className="relative h-[34%] overflow-hidden rounded-lg"
-        style={{ background: 'linear-gradient(120deg, #26363a 0%, #1d2324 55%, #2a2a2d 100%)' }}
-      >
-        <span className="absolute right-[12%] top-1/2 h-[120%] -translate-y-1/2 rounded-full border-[6px] border-white/10 bg-white/[0.06]" style={{ aspectRatio: '1' }} />
-        <span className="absolute right-[18%] top-1/2 h-[70%] -translate-y-1/2 rounded-full bg-aqua/25" style={{ aspectRatio: '1' }} />
-        <div className="absolute bottom-4 left-4 flex w-1/2 flex-col gap-2">
-          <Bar w="80%" tone="bg-white/80" h="h-3" />
-          <Bar w="55%" tone="bg-white/30" />
-        </div>
-      </motion.div>
-      <motion.div variants={item} className="flex gap-4 border-b border-white/[0.07] text-[10px]">
-        {t.tabs.map((tab, i) => (
-          <span key={tab} className={`pb-2 ${i === 0 ? 'border-b-2 border-aqua text-white' : 'text-growth'}`}>
-            {tab}
-          </span>
-        ))}
-      </motion.div>
-      {[0, 1, 2].map((row) => (
-        <motion.div key={row} variants={item} className="flex items-center gap-3">
-          <span className="h-9 w-9 shrink-0 rounded-md bg-white/[0.08]" />
-          <div className="flex flex-1 flex-col gap-1.5">
-            <Bar w={`${58 - row * 9}%`} tone="bg-white/55" />
-            <Bar w={`${78 - row * 6}%`} tone="bg-white/[0.12]" h="h-1.5" />
-          </div>
-          <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] text-white">{t.order}</span>
-        </motion.div>
-      ))}
-    </motion.div>
-  )
-}
-
 function Business({ active }: { active: boolean }) {
   const t = useCopy().mocks.business
   const { group, item } = useVariants()
@@ -92,7 +50,7 @@ function Business({ active }: { active: boolean }) {
             <Bar w="88%" tone="bg-white/15" h="h-1.5" />
             <Bar w="76%" tone="bg-white/15" h="h-1.5" />
           </span>
-          <span className="mt-2 w-fit rounded-full bg-aqua px-3 py-1.5 text-[10px] font-semibold text-carbon">{t.quote}</span>
+          <span className="tap-target relative mt-2 w-fit rounded-full bg-aqua px-3 py-1.5 text-[10px] font-semibold text-ink">{t.quote}</span>
         </motion.div>
         <motion.div variants={item} className="flex flex-col gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] p-3">
           {[0, 1, 2].map((f) => (
@@ -138,14 +96,14 @@ function Clinic({ active }: { active: boolean }) {
       </motion.div>
       <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
         <motion.div variants={item} className="flex items-center gap-2">
-          <CalendarDays aria-hidden="true" className="h-3.5 w-3.5 text-aqua" />
+          <CalendarDays aria-hidden="true" className="h-3.5 w-3.5 text-tide" />
           <span className="text-[11px] font-medium text-white">{t.title}</span>
-          <span className="ml-auto rounded-full bg-aqua px-3 py-1.5 text-[10px] font-semibold text-carbon">{t.book}</span>
+          <span className="ml-auto rounded-full bg-aqua px-3 py-1.5 text-[10px] font-semibold text-ink">{t.book}</span>
         </motion.div>
         <div className="grid flex-1 grid-cols-5 gap-2">
           {t.days.map((day, d) => (
             <div key={day} className="flex flex-col gap-1.5">
-              <motion.span variants={item} className={`text-center text-[10px] ${d === 1 ? 'text-aqua' : 'text-growth'}`}>
+              <motion.span variants={item} className={`text-center text-[10px] ${d === 1 ? 'text-tide' : 'text-growth'}`}>
                 {day}
               </motion.span>
               <div className="relative grid flex-1 grid-rows-8 gap-1 rounded-md bg-white/[0.025] p-1">
@@ -166,7 +124,8 @@ function Clinic({ active }: { active: boolean }) {
   )
 }
 
-const TINTS = ['#2b3a3c', '#33302c', '#2c2f38', '#3a2f33', '#2e3530', '#30303a']
+// Product photo stand-ins. Each theme sets its own tints in index.css.
+const TINTS = ['var(--t0)', 'var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)', 'var(--t5)']
 
 function Store({ active }: { active: boolean }) {
   const t = useCopy().mocks.store
@@ -187,7 +146,7 @@ function Store({ active }: { active: boolean }) {
             initial={reduced ? false : { scale: 0.4, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: active ? 0.9 : 0, type: 'spring', stiffness: 520, damping: 22 }}
-            className="absolute -right-2 -top-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-aqua px-1 text-[8px] font-bold text-carbon"
+            className="absolute -right-2 -top-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-aqua px-1 text-[8px] font-bold text-ink"
           >
             {active ? 2 : 1}
           </motion.span>
@@ -207,7 +166,7 @@ function Store({ active }: { active: boolean }) {
             <Bar w="75%" tone="bg-white/50" h="h-1.5" />
             <span className="flex items-center justify-between">
               <Bar w="30%" tone="bg-white/20" h="h-1.5" />
-              <span className={`rounded px-1.5 py-0.5 text-[8px] ${i === 1 ? 'bg-aqua font-semibold text-carbon' : 'border border-white/[0.12] text-white'}`}>
+              <span className={`rounded px-1.5 py-0.5 text-[8px] ${i === 1 ? 'bg-aqua font-semibold text-ink' : 'border border-white/[0.12] text-white'}`}>
                 {t.add}
               </span>
             </span>
@@ -219,7 +178,6 @@ function Store({ active }: { active: boolean }) {
 }
 
 export const MOCK_ADDRESS: Record<MockKind, string> = {
-  restaurant: 'turestaurante.com',
   business: 'tuempresa.com',
   clinic: 'app.tuclinica.com',
   store: 'tutienda.com',
@@ -227,8 +185,6 @@ export const MOCK_ADDRESS: Record<MockKind, string> = {
 
 export default function Mock({ kind, active }: { kind: MockKind; active: boolean }) {
   switch (kind) {
-    case 'restaurant':
-      return <Restaurant active={active} />
     case 'business':
       return <Business active={active} />
     case 'clinic':

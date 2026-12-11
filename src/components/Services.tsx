@@ -78,7 +78,7 @@ export default function Services() {
               href={ctaHref}
               {...(WHATSAPP ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
               onClick={() => track('cta_click', { place: 'services' })}
-              className="press group/cta mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-aqua px-6 py-3.5 text-[0.95rem] font-semibold text-carbon hover:bg-white"
+              className="press group/cta mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-aqua px-6 py-3.5 text-[0.95rem] font-semibold text-ink hover:bg-white hover:text-carbon"
             >
               {WHATSAPP ? copy.hero.ctaWhatsapp : copy.hero.cta}
               <ArrowRight aria-hidden="true" className="cta-arrow h-4 w-4" />
@@ -141,7 +141,7 @@ function LangVisual() {
         <span className="mt-1 h-2 w-full rounded-full bg-white/15" />
         <span className="h-2 w-5/6 rounded-full bg-white/15" />
       </div>
-      <span className="mt-5 inline-block rounded-full bg-aqua/90 px-3 py-1.5 text-[10px] font-semibold text-carbon">
+      <span className="mt-5 inline-block rounded-full bg-aqua/90 px-3 py-1.5 text-[10px] font-semibold text-ink">
         WhatsApp
       </span>
     </div>
@@ -205,7 +205,7 @@ function CartVisual({ start }: { start: boolean }) {
           <ShoppingBag className="h-5 w-5 text-white/80" />
           <span
             key={count}
-            className={`badge-pop absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-aqua px-1 text-[9px] font-bold text-carbon ${count ? '' : 'opacity-0'}`}
+            className={`badge-pop absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-aqua px-1 text-[9px] font-bold text-ink ${count ? '' : 'opacity-0'}`}
           >
             {count}
           </span>
@@ -218,7 +218,7 @@ function CartVisual({ start }: { start: boolean }) {
             <span className="mt-2 block h-1.5 w-4/5 rounded-full bg-white/20" />
             <span
               className={`mt-2 flex h-5 items-center justify-center rounded-md text-[9px] font-semibold transition-colors duration-300 ${
-                i < count ? 'bg-aqua text-carbon' : 'bg-white/10 text-white/60'
+                i < count ? 'bg-aqua text-ink' : 'bg-white/10 text-white/60'
               }`}
             >
               {i < count ? <Check className="h-3 w-3" /> : '+'}
@@ -234,8 +234,8 @@ function CartVisual({ start }: { start: boolean }) {
 function CodeVisual({ published }: { published: string }) {
   return (
     <div aria-hidden="true" className="flex flex-col gap-3 self-center">
-      <pre className="overflow-hidden rounded-2xl border border-white/10 bg-carbon p-4 font-mono text-[11.5px] leading-[1.7] text-white/80 sm:text-[12px]">
-        <span className="text-aqua">for</span> post <span className="text-aqua">in</span> calendar.today():{'\n'}
+      <pre className="theme-dark overflow-hidden rounded-2xl border border-white/10 bg-carbon p-4 font-mono text-[11.5px] leading-[1.7] text-white/80 sm:text-[12px]">
+        <span className="text-tide">for</span> post <span className="text-tide">in</span> calendar.today():{'\n'}
         {'    '}publish(post, to=[<span className="text-[#9fe7e8]">"instagram"</span>,{'\n'}
         {'                     '}<span className="text-[#9fe7e8]">"facebook"</span>])
         <span className="caret ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-aqua" />
@@ -247,7 +247,7 @@ function CodeVisual({ published }: { published: string }) {
             className="log-row flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2.5"
             style={{ ['--i' as string]: i }}
           >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-aqua text-carbon">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-aqua text-ink">
               <Check className="h-3 w-3" strokeWidth={3} />
             </span>
             <span className="text-[0.8rem] font-medium text-white/85">{published}</span>

@@ -1,12 +1,14 @@
 import { useRef, type ElementType, type PointerEvent, type ReactNode } from 'react'
 import { useInView } from 'framer-motion'
 
-type Tone = 'plain' | 'aqua' | 'dots'
+type Tone = 'plain' | 'aqua' | 'dots' | 'feature'
 
 const TONES: Record<Tone, string> = {
   plain: 'bg-surface border-white/[0.07]',
-  aqua: 'bg-aqua border-aqua text-carbon',
-  dots: 'dot-grid bg-[#1f1f21] border-white/[0.07]',
+  aqua: 'bg-aqua border-aqua text-ink',
+  dots: 'dot-grid bg-dots border-white/[0.07]',
+  // Deep teal into carbon. Dark in both themes, so it leads the page either way.
+  feature: 'theme-dark bg-ink border-white/[0.08]',
 }
 
 interface TileProps {

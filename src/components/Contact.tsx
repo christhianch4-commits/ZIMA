@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { useCopy } from '../i18n'
-import { EMAIL, FORM_ENDPOINT, WHATSAPP, whatsappHref } from '../site'
+import { EMAIL, FORM_ENDPOINT, WHATSAPP, WHATSAPP_DISPLAY, whatsappHref } from '../site'
 import { track } from '../analytics'
 
 type Status = 'idle' | 'sending' | 'sent' | 'whatsapp' | 'error'
@@ -97,15 +97,15 @@ export default function Contact() {
                       target="_blank"
                       rel="noreferrer noopener"
                       onClick={() => track('whatsapp_click', { place: 'contact' })}
-                      className="underline decoration-aqua/50 underline-offset-4 hover:decoration-aqua"
+                      className="underline decoration-tide/50 underline-offset-4 hover:decoration-tide"
                     >
-                      WhatsApp +{WHATSAPP}
+                      WhatsApp {WHATSAPP_DISPLAY}
                     </a>
                   </li>
                 )}
                 {EMAIL && (
                   <li>
-                    <a href={`mailto:${EMAIL}`} className="underline decoration-aqua/50 underline-offset-4 hover:decoration-aqua">
+                    <a href={`mailto:${EMAIL}`} className="underline decoration-tide/50 underline-offset-4 hover:decoration-tide">
                       {EMAIL}
                     </a>
                   </li>
@@ -169,7 +169,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="press group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-7 py-4 text-[0.98rem] font-semibold text-carbon hover:bg-white disabled:opacity-60 sm:w-fit"
+            className="press group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-7 py-4 text-[0.98rem] font-semibold text-ink hover:bg-white hover:text-carbon disabled:opacity-60 sm:w-fit"
           >
             {status === 'sending' ? c.sending : viaWhatsapp ? c.sendWhatsapp : c.send}
             {status === 'sending' ? (
@@ -187,9 +187,9 @@ export default function Contact() {
                 <>
                   {c.failed}{' '}
                   {EMAIL ? (
-                    <a href={`mailto:${EMAIL}`} className="text-aqua underline">{EMAIL}</a>
+                    <a href={`mailto:${EMAIL}`} className="text-tide underline">{EMAIL}</a>
                   ) : (
-                    <a href={whatsappHref(c.intro)} target="_blank" rel="noreferrer noopener" className="text-aqua underline">
+                    <a href={whatsappHref(c.intro)} target="_blank" rel="noreferrer noopener" className="text-tide underline">
                       WhatsApp
                     </a>
                   )}

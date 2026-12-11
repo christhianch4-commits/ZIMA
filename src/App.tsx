@@ -24,7 +24,7 @@ export default function App() {
     <>
       <a
         href="#contenido"
-        className="sr-only z-50 rounded-full bg-aqua px-4 py-2 font-medium text-carbon focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded-full bg-aqua px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         {copy.skip}
       </a>

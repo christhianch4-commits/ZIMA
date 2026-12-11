@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-scene="day">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,8 +7,18 @@
     <!--app-head-->
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#1A1A1B" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#F3F6F6" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Night is a saved choice. Apply it before the first paint so the light
+      // page never flashes on the way to it.
+      try {
+        if (localStorage.getItem('zima-scene') === 'night') {
+          document.documentElement.dataset.scene = 'night'
+          document.querySelector('meta[name="theme-color"]').content = '#1A1A1B'
+        }
+      } catch (e) {}
+    </script>
 
     <!-- The hero plates, so the first frame and the day/night swap never wait on a download. -->
     <link rel="preload" as="image" href="/hero-day.jpg" />

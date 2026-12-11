@@ -18,7 +18,7 @@ export default function Hero() {
 
   return (
     <section className="h-[100svh] min-h-[640px] w-full p-2 sm:p-3 md:p-4">
-      <div className="relative isolate h-full w-full overflow-hidden rounded-[1.25rem] bg-carbon md:rounded-[2rem]">
+      <div className="theme-dark no-swap relative isolate h-full w-full overflow-hidden rounded-[1.25rem] bg-ink md:rounded-[2rem]">
         <HeroScene scene={scene} />
 
         {/* A cyan breath along the bottom edge ties the photo to the brand. */}
@@ -65,7 +65,7 @@ export default function Hero() {
                   href={primaryHref}
                   {...(WHATSAPP ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
                   onClick={() => track('cta_click', { place: 'hero' })}
-                  className="press rounded-full bg-aqua px-7 py-4 text-[0.95rem] font-semibold text-carbon hover:bg-white"
+                  className="press rounded-full bg-aqua px-7 py-4 text-[0.95rem] font-semibold text-ink hover:bg-white hover:text-carbon"
                 >
                   {WHATSAPP ? copy.hero.ctaWhatsapp : copy.hero.cta}
                 </a>

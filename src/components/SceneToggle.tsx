@@ -30,7 +30,7 @@ export default function SceneToggle({ scene, onToggle }: SceneToggleProps) {
       />
       <span
         className={`relative z-10 flex items-center justify-center gap-1.5 px-3.5 transition-colors duration-500 ${
-          isNight ? 'text-white/70' : 'text-carbon'
+          isNight ? 'text-white/70' : 'text-ink'
         }`}
       >
         <Sun aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -38,7 +38,7 @@ export default function SceneToggle({ scene, onToggle }: SceneToggleProps) {
       </span>
       <span
         className={`relative z-10 flex items-center justify-center gap-1.5 px-3.5 transition-colors duration-500 ${
-          isNight ? 'text-carbon' : 'text-white/70'
+          isNight ? 'text-ink' : 'text-white/70'
         }`}
       >
         <Moon aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.2} />

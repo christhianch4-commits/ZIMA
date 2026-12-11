@@ -26,7 +26,10 @@ export const EMAIL = ''
  * WhatsApp number in international format, digits only (593 + number without
  * the leading 0, e.g. '593991234567'). Empty hides every WhatsApp button.
  */
-export const WHATSAPP = ''
+export const WHATSAPP = '593968317392'
+
+/** The same number written the way people read it aloud in Ecuador. */
+export const WHATSAPP_DISPLAY = '+593 96 831 7392'
 
 /**
  * POST target for the contact form. Any service that accepts a JSON POST

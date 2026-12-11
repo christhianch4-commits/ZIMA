@@ -28,17 +28,17 @@ export default function Footer() {
         {(WHATSAPP || EMAIL || SOCIALS.length > 0) && (
           <div className="flex flex-col gap-2.5 text-[0.95rem]">
             {WHATSAPP && (
-              <a href={whatsappHref(copy.contact.intro)} target="_blank" rel="noreferrer noopener" className="text-white hover:text-aqua">
+              <a href={whatsappHref(copy.contact.intro)} target="_blank" rel="noreferrer noopener" className="text-white hover:text-tide">
                 WhatsApp
               </a>
             )}
             {EMAIL && (
-              <a href={`mailto:${EMAIL}`} className="text-white hover:text-aqua">
+              <a href={`mailto:${EMAIL}`} className="text-white hover:text-tide">
                 {EMAIL}
               </a>
             )}
             {SOCIALS.map((s) => (
-              <a key={s.href} href={s.href} target="_blank" rel="noreferrer noopener" className="text-white hover:text-aqua">
+              <a key={s.href} href={s.href} target="_blank" rel="noreferrer noopener" className="text-white hover:text-tide">
                 {s.label}
               </a>
             ))}

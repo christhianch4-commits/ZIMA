@@ -10,7 +10,7 @@ interface BrowserFrameProps {
 export default function BrowserFrame({ address, children, className = '' }: BrowserFrameProps) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-white/[0.08] bg-[#141415] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] ${className}`}
+      className={`overflow-hidden rounded-xl border frame-shadow border-white/[0.08] bg-frame ${className}`}
     >
       <div className="flex h-9 items-center gap-3 border-b border-white/[0.06] px-3.5">
         <div aria-hidden="true" className="flex gap-1.5">
